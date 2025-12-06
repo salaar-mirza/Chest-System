@@ -12,20 +12,22 @@ namespace ChestSystem.Chests
         [SerializeField] private Image chestIconImage;
         [SerializeField] private TextMeshProUGUI chestNameText;
     
-        private ChestScriptableObject chestToDisplay;
+        private ChestScriptableObject chestData;
+
+        public bool IsOccupied => chestData != null;
     
         public void SetChest(ChestScriptableObject newChest)
         {
-            chestToDisplay = newChest;
+            chestData = newChest;
             UpdateView();
         }
     
         private void UpdateView()
         {
-            if (chestToDisplay != null)
+            if (chestData != null)
             {
-                chestIconImage.sprite = chestToDisplay.ChestIcon;
-                chestNameText.text = chestToDisplay.ChestName;
+                chestIconImage.sprite = chestData.ChestIcon;
+                chestNameText.text = chestData.ChestName;
                 chestIconImage.enabled = true;
                 chestNameText.enabled = true;
             }
@@ -38,4 +40,3 @@ namespace ChestSystem.Chests
         }
     }
 }
-

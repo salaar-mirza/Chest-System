@@ -1,16 +1,34 @@
 // Assets/Scripts/Chest/ChestSystemManager.cs
 using UnityEngine;
+using System.Collections.Generic;
     
 namespace ChestSystem.Chests
 {
     public class ChestSystemManager : MonoBehaviour
     {
-        [SerializeField] private ChestSlot chestSlot; // Drag the slot from the scene here
-        [SerializeField] private ChestScriptableObject testChestSO; // Drag SilverChest.asset here
+        [Header("Chest Slots")]
+        [SerializeField] private List<ChestSlot> chestSlots;
+
+        [Header("Available Chests")]
+        [SerializeField] private List<ChestScriptableObject> availableChests;
     
-        void Start()
+        [Header("Testing")]
+        [SerializeField] private bool addChestOnStart = true;
+
+        private void Start()
         {
-            chestSlot.SetChest(testChestSO);
+            if (addChestOnStart)
+            {
+                AddChest();
+            }
+        }
+
+        public void AddChest()
+        {
+            ChestSlot emptySlot = chestSlots.Find(slot => !slot.IsOccupied);
+
+            if (emptySlot != null)
+                emptySlot.SetChest(availableChests[0]);
         }
     }
 }
