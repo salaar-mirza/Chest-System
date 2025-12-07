@@ -27,8 +27,21 @@ namespace ChestSystem.Chests
         {
             ChestSlot emptySlot = chestSlots.Find(slot => !slot.IsOccupied);
 
-            if (emptySlot != null)
-                emptySlot.SetChest(availableChests[0]);
+            if (emptySlot == null)
+            {
+                Debug.Log("All chest slots are full!");
+                return;
+            }
+
+            if (availableChests.Count > 0)
+            {
+                ChestScriptableObject randomChest = availableChests[Random.Range(0, availableChests.Count)];
+                emptySlot.SetChest(randomChest);
+            }
+            else
+            {
+                Debug.LogWarning("No available chests to add!");
+            }
         }
     }
 }
