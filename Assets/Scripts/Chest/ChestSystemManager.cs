@@ -12,11 +12,23 @@ namespace ChestSystem.Chests
         [Header("Available Chests")]
         [SerializeField] private List<ChestScriptableObject> availableChests;
     
+        [Header("UI")]
+        [SerializeField] private ChestInteractionPopup chestPopup;
+
         [Header("Testing")]
         [SerializeField] private bool addChestOnStart = true;
 
+        private ChestSlot _selectedChestSlot;
+
         private void Start()
         {
+            foreach (ChestSlot slot in chestSlots)
+            {
+                slot.OnChestSelected += OnChestSlotSelected;
+            }
+
+            chestPopup.HidePopup();
+
             if (addChestOnStart)
             {
                 AddChest();
@@ -42,6 +54,12 @@ namespace ChestSystem.Chests
             {
                 Debug.LogWarning("No available chests to add!");
             }
+        }
+
+        private void OnChestSlotSelected(ChestSlot chestSlot)
+        {
+            _selectedChestSlot = chestSlot;
+            chestPopup.ShowPopup(_selectedChestSlot.ChestData);
         }
     }
 }

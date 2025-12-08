@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e817084b80249a4f81e7c864ef11cde, type: 3}
   m_Name: Silver_Chest
   m_EditorClassIdentifier: 
-  ChestName: Silver_Chest
-  ChestIcon: {fileID: 21300000, guid: ca9dcd797cdafc84496da3c1e9dcb561, type: 3}
-  UnlockDurationInMinutes: 60
-  MinCoins: 500
-  MaxCoins: 1000
-  MinGems: 200
-  MaxGems: 300
+  chestName: Silver_Chest
+  chestIcon: {fileID: 21300000, guid: ca9dcd797cdafc84496da3c1e9dcb561, type: 3}
+  unlockDurationInMinutes: 180
+  minCoins: 250
+  maxCoins: 500
+  minGems: 1
+  maxGems: 5
