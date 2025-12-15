@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e817084b80249a4f81e7c864ef11cde, type: 3}
   m_Name: Common_Chest
   m_EditorClassIdentifier: 
-  chestName: Common_Chest
-  chestIcon: {fileID: 21300000, guid: bde68e18129a6664e894db708641854e, type: 3}
-  unlockDurationInMinutes: 15
-  minCoins: 50
-  maxCoins: 100
-  minGems: 0
-  maxGems: 1
+  ChestName: ' Common Chest'
+  ChestIcon: {fileID: 21300000, guid: bde68e18129a6664e894db708641854e, type: 3}
+  UnlockDurationInMinutes: 15
+  MinCoins: 50
+  MaxCoins: 100
+  MinGems: 0
+  MaxGems: 1

@@ -38,8 +38,8 @@ namespace ChestSystem.Chests
         {
             if (ChestData != null)
             {
-                chestIconImage.sprite = ChestData.chestIcon;
-                chestNameText.text = ChestData.chestName;
+                chestIconImage.sprite = ChestData.ChestIcon;
+                chestNameText.text = ChestData.ChestName;
                 chestIconImage.enabled = true;
                 chestNameText.enabled = true;
                 _chestButton.interactable = true;
@@ -57,6 +57,11 @@ namespace ChestSystem.Chests
         {
             if (IsOccupied)
                 OnChestSelected?.Invoke(this);
+        }
+
+        public void StartUnlocking()
+        {
+            CurrentState = ChestState.Unlocking;
         }
     }
 }

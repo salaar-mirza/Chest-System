@@ -27,6 +27,9 @@ namespace ChestSystem.Chests
                 slot.OnChestSelected += OnChestSlotSelected;
             }
 
+            chestPopup.OnStartTimerRequested += OnStartTimerRequested;
+            chestPopup.OnCloseRequested += OnPopupCloseRequested;
+
             chestPopup.HidePopup();
 
             if (addChestOnStart)
@@ -60,6 +63,26 @@ namespace ChestSystem.Chests
         {
             _selectedChestSlot = chestSlot;
             chestPopup.ShowPopup(_selectedChestSlot.ChestData);
+        }
+
+        private void OnStartTimerRequested()
+        {
+            // Rule: Only one chest can be unlocking at a time
+            bool isAnyChestUnlocking = chestSlots.Exists(slot => slot.CurrentState == ChestState.Unlocking);
+
+            if (isAnyChestUnlocking)
+            {
+                Debug.Log("Another chest is already unlocking!");
+                return;
+            }
+
+            _selectedChestSlot.StartUnlocking();
+            chestPopup.HidePopup();
+        }
+
+        private void OnPopupCloseRequested()
+        {
+            chestPopup.HidePopup();
         }
     }
 }

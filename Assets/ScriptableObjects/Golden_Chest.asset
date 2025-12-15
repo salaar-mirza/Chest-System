@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e817084b80249a4f81e7c864ef11cde, type: 3}
   m_Name: Golden_Chest
   m_EditorClassIdentifier: 
-  chestName: Golden_Chest
-  chestIcon: {fileID: 21300000, guid: 2cac5e18937995947b1105a2e3fa36bc, type: 3}
-  unlockDurationInMinutes: 480
-  minCoins: 800
-  maxCoins: 1500
-  minGems: 5
-  maxGems: 15
+  ChestName: Golden Chest
+  ChestIcon: {fileID: 21300000, guid: 2cac5e18937995947b1105a2e3fa36bc, type: 3}
+  UnlockDurationInMinutes: 480
+  MinCoins: 800
+  MaxCoins: 1500
+  MinGems: 5
+  MaxGems: 15

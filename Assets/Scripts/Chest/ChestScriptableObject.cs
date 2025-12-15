@@ -7,16 +7,16 @@ namespace ChestSystem.Chests
     public class ChestScriptableObject : ScriptableObject
     {
         [Header("Chest Info")]
-        public string chestName;
-        public Sprite chestIcon;
+        public string ChestName;
+        public Sprite ChestIcon;
     
         [Header("Unlock Properties")]
-        public int unlockDurationInMinutes;
+        public int UnlockDurationInMinutes;
     
         [Header("Rewards")]
-        public int minCoins;
-        public int maxCoins;
-        public int minGems;
-        public int maxGems;
+        public int MinCoins;
+        public int MaxCoins;
+        public int MinGems;
+        public int MaxGems;
     }
 }

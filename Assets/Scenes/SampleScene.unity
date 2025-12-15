@@ -1384,6 +1384,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   popupPanel: {fileID: 1165779318}
   chestNameText: {fileID: 1725064144}
+  startTimerButton: {fileID: 830391132}
+  closeButton: {fileID: 635273046}
 --- !u!224 &1165779320
 RectTransform:
   m_ObjectHideFlags: 0
