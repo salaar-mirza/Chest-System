@@ -62,7 +62,15 @@ namespace ChestSystem.Chests
         private void OnChestSlotSelected(ChestSlot chestSlot)
         {
             _selectedChestSlot = chestSlot;
-            chestPopup.ShowPopup(_selectedChestSlot.ChestData);
+
+            if (_selectedChestSlot.CurrentState == ChestState.Unlocked)
+            {
+                CollectRewards(_selectedChestSlot);
+            }
+            else
+            {
+                chestPopup.ShowPopup(_selectedChestSlot.ChestData);
+            }
         }
 
         private void OnStartTimerRequested()
@@ -83,6 +91,17 @@ namespace ChestSystem.Chests
         private void OnPopupCloseRequested()
         {
             chestPopup.HidePopup();
+        }
+
+        private void CollectRewards(ChestSlot slot)
+        {
+            int coins = Random.Range(slot.ChestData.MinCoins, slot.ChestData.MaxCoins + 1);
+            int gems = Random.Range(slot.ChestData.MinGems, slot.ChestData.MaxGems + 1);
+
+            Debug.Log($"<color=yellow>Rewards Collected!</color> Coins: {coins}, Gems: {gems}");
+
+            // Clear the slot so it can be used again
+            slot.ClearSlot();
         }
     }
 }

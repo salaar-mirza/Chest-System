@@ -18,11 +18,29 @@ namespace ChestSystem.Chests
         public ChestState CurrentState { get; private set; }
     
         private Button _chestButton;
+        private float _unlockTimeRemaining;
 
         private void Awake()
         {
             _chestButton = GetComponent<Button>();
             _chestButton.onClick.AddListener(OnChestClicked);
+        }
+
+        private void Update()
+        {
+            if (CurrentState == ChestState.Unlocking)
+            {
+                _unlockTimeRemaining -= Time.deltaTime;
+
+                if (_unlockTimeRemaining <= 0)
+                {
+                    ChestTimerFinished();
+                }
+                else
+                {
+                    UpdateTimerText();
+                }
+            }
         }
 
         public bool IsOccupied => ChestData != null;
@@ -61,7 +79,32 @@ namespace ChestSystem.Chests
 
         public void StartUnlocking()
         {
+            _unlockTimeRemaining = ChestData.UnlockDurationInMinutes * 60;
             CurrentState = ChestState.Unlocking;
+        }
+
+        private void UpdateTimerText()
+        {
+            TimeSpan timeSpan = TimeSpan.FromSeconds(_unlockTimeRemaining);
+            // Format: "15m 30s" or "2h 10m"
+            chestNameText.text = timeSpan.Hours > 0 
+                ? $"{timeSpan.Hours}h {timeSpan.Minutes}m" 
+                : $"{timeSpan.Minutes}m {timeSpan.Seconds}s";
+        }
+
+        private void ChestTimerFinished()
+        {
+            CurrentState = ChestState.Unlocked;
+            chestNameText.text = "OPEN!";
+            chestIconImage.sprite = ChestData.UnlockedIcon;
+            _unlockTimeRemaining = 0;
+        }
+
+        public void ClearSlot()
+        {
+            ChestData = null;
+            CurrentState = ChestState.Locked;
+            UpdateView();
         }
     }
 }

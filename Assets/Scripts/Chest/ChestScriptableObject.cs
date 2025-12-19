@@ -9,9 +9,10 @@ namespace ChestSystem.Chests
         [Header("Chest Info")]
         public string ChestName;
         public Sprite ChestIcon;
+        public Sprite UnlockedIcon;
     
         [Header("Unlock Properties")]
-        public int UnlockDurationInMinutes;
+        public float UnlockDurationInMinutes;
     
         [Header("Rewards")]
         public int MinCoins;

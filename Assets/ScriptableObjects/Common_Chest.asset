@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ChestName: ' Common Chest'
   ChestIcon: {fileID: 21300000, guid: bde68e18129a6664e894db708641854e, type: 3}
-  UnlockDurationInMinutes: 15
+  UnlockedIcon: {fileID: 21300000, guid: ebcbe307f5344904e80eff9ef26e090e, type: 3}
+  UnlockDurationInMinutes: 0.5
   MinCoins: 50
   MaxCoins: 100
   MinGems: 0

@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ChestName: Golden Chest
   ChestIcon: {fileID: 21300000, guid: 2cac5e18937995947b1105a2e3fa36bc, type: 3}
-  UnlockDurationInMinutes: 480
+  UnlockedIcon: {fileID: 21300000, guid: e26e9e87139dcc34d9e19e492dc33aa2, type: 3}
+  UnlockDurationInMinutes: 0.5
   MinCoins: 800
   MaxCoins: 1500
   MinGems: 5
