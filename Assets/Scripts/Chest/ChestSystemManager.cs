@@ -1,6 +1,7 @@
 // Assets/Scripts/Chest/ChestSystemManager.cs
 using UnityEngine;
 using System.Collections.Generic;
+using ChestSystem.Services; // Import the new namespace
     
 namespace ChestSystem.Chests
 {
@@ -98,7 +99,11 @@ namespace ChestSystem.Chests
             int coins = Random.Range(slot.ChestData.MinCoins, slot.ChestData.MaxCoins + 1);
             int gems = Random.Range(slot.ChestData.MinGems, slot.ChestData.MaxGems + 1);
 
-            Debug.Log($"<color=yellow>Rewards Collected!</color> Coins: {coins}, Gems: {gems}");
+            // DEPOSIT INTO BANK
+            CurrencyService.Instance.AddCoins(coins);
+            CurrencyService.Instance.AddGems(gems);
+            
+            Debug.Log($"Rewards Collected! Bank Total -> Coins: {CurrencyService.Instance.Coins}, Gems: {CurrencyService.Instance.Gems}");
 
             // Clear the slot so it can be used again
             slot.ClearSlot();
