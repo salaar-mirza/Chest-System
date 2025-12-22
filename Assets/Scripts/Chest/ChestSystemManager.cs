@@ -29,6 +29,7 @@ namespace ChestSystem.Chests
             }
 
             chestPopup.OnStartTimerRequested += OnStartTimerRequested;
+            chestPopup.OnUnlockWithGemsRequested += OnUnlockWithGemsRequested;
             chestPopup.OnCloseRequested += OnPopupCloseRequested;
 
             chestPopup.HidePopup();
@@ -70,8 +71,19 @@ namespace ChestSystem.Chests
             }
             else
             {
-                chestPopup.ShowPopup(_selectedChestSlot.ChestData);
+                //chestPopup.ShowPopup(_selectedChestSlot.ChestData);
+                int gemCost = CalculateGemCost(_selectedChestSlot);
+                chestPopup.ShowPopup(_selectedChestSlot.ChestData, gemCost);
             }
+        }
+        
+        private int CalculateGemCost(ChestSlot slot)
+        {
+            if (slot.CurrentState != ChestState.Unlocking)
+                return 0; // Or a default cost for a locked chest
+ 
+            float remainingMinutes = slot.UnlockTimeRemaining / 60f;
+            return Mathf.CeilToInt(remainingMinutes / 10f);
         }
 
         private void OnStartTimerRequested()
@@ -88,6 +100,24 @@ namespace ChestSystem.Chests
             _selectedChestSlot.StartUnlocking();
             chestPopup.HidePopup();
         }
+        
+        private void OnUnlockWithGemsRequested()
+        {
+            int cost = CalculateGemCost(_selectedChestSlot);
+ 
+            if (CurrencyService.Instance.HasEnoughGems(cost))
+            {
+                CurrencyService.Instance.DeductGems(cost);
+                _selectedChestSlot.ChestTimerFinished(); // Instantly finish it!
+                chestPopup.HidePopup();
+            }
+            else
+            {
+                Debug.Log("Not enough gems!");
+                // Later, we will replace this with a "Not Enough Gems" popup.
+            }
+        }
+        
 
         private void OnPopupCloseRequested()
         {

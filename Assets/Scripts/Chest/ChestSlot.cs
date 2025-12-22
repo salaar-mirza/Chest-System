@@ -18,6 +18,7 @@ namespace ChestSystem.Chests
         public ChestState CurrentState { get; private set; }
     
         private Button _chestButton;
+        public float UnlockTimeRemaining => _unlockTimeRemaining;
         private float _unlockTimeRemaining;
 
         private void Awake()
@@ -92,7 +93,7 @@ namespace ChestSystem.Chests
                 : $"{timeSpan.Minutes}m {timeSpan.Seconds}s";
         }
 
-        private void ChestTimerFinished()
+        public void ChestTimerFinished()
         {
             CurrentState = ChestState.Unlocked;
             chestNameText.text = "OPEN!";
