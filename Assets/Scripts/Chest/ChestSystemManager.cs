@@ -2,7 +2,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using ChestSystem.Services; // Import the new namespace
-    
+using ChestSystem.Chests.Commands;
+using ChestSystem.Patterns.Command;    
 namespace ChestSystem.Chests
 {
     public class ChestSystemManager : MonoBehaviour
@@ -15,9 +16,11 @@ namespace ChestSystem.Chests
     
         [Header("UI")]
         [SerializeField] private ChestInteractionPopup chestPopup;
+        [SerializeField] private GameObject undoPopup; // Reference to your new Undo UI Panel
 
         [Header("Testing")]
         [SerializeField] private bool addChestOnStart = true;
+        private ICommand _lastCommand; // History buffer (Size 1 for now)
 
         private ChestSlot _selectedChestSlot;
 
@@ -33,6 +36,7 @@ namespace ChestSystem.Chests
             chestPopup.OnCloseRequested += OnPopupCloseRequested;
 
             chestPopup.HidePopup();
+            if (undoPopup != null) undoPopup.SetActive(false);
 
             if (addChestOnStart)
             {
@@ -68,6 +72,11 @@ namespace ChestSystem.Chests
             if (_selectedChestSlot.CurrentState == ChestState.Unlocked)
             {
                 CollectRewards(_selectedChestSlot);
+                // CRITICAL: Once rewards are collected, you cannot Undo the unlock!
+                // This prevents the "Infinite Money" exploit.
+                _lastCommand = null; 
+                 
+                if (undoPopup != null) undoPopup.SetActive(false);
             }
             else
             {
@@ -107,8 +116,13 @@ namespace ChestSystem.Chests
  
             if (CurrencyService.Instance.HasEnoughGems(cost))
             {
-                CurrencyService.Instance.DeductGems(cost);
-                _selectedChestSlot.ChestTimerFinished(); // Instantly finish it!
+                // COMMAND PATTERN EXECUTION
+                var command = new InstantUnlockCommand(_selectedChestSlot, cost);
+                command.Execute();
+                 
+                _lastCommand = command; // Store it for potential Undo
+                 
+                if (undoPopup != null) undoPopup.SetActive(true);
                 chestPopup.HidePopup();
             }
             else
@@ -118,6 +132,17 @@ namespace ChestSystem.Chests
             }
         }
         
+        // Call this method from a UI Button
+        public void UndoLastAction()
+        {
+            if (_lastCommand != null)
+            {
+                _lastCommand.Undo();
+                _lastCommand = null; // Clear history after undoing
+                if (undoPopup != null) undoPopup.SetActive(false);
+            }
+
+        }
 
         private void OnPopupCloseRequested()
         {

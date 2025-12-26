@@ -84,6 +84,14 @@ namespace ChestSystem.Chests
             CurrentState = ChestState.Unlocking;
         }
 
+         
+        // COMMAND PATTERN SUPPORT: Allows restoring a specific time
+        public void RestoreUnlockingState(float timeRemaining)
+        {
+            _unlockTimeRemaining = timeRemaining;
+            CurrentState = ChestState.Unlocking;
+        }
+        
         private void UpdateTimerText()
         {
             TimeSpan timeSpan = TimeSpan.FromSeconds(_unlockTimeRemaining);
