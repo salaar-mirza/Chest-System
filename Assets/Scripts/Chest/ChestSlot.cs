@@ -12,6 +12,8 @@ namespace ChestSystem.Chests
         [Header("UI References")]
         [SerializeField] private Image chestIconImage;
         [SerializeField] private TextMeshProUGUI chestNameText;
+        [SerializeField] private Sprite emptySlotSprite; // The "Ghost" image
+        //[SerializeField] private TextMeshProUGUI emptyChestText;
 
         public event Action<ChestSlot> OnChestSelected;
         public ChestScriptableObject ChestData { get; private set; }
@@ -25,6 +27,11 @@ namespace ChestSystem.Chests
         {
             _chestButton = GetComponent<Button>();
             _chestButton.onClick.AddListener(OnChestClicked);
+        }
+
+        private void Start()
+        {
+            UpdateView();
         }
 
         private void Update()
@@ -65,9 +72,21 @@ namespace ChestSystem.Chests
             }
             else
             {
-                // Slot is empty
-                chestIconImage.enabled = false;
-                chestNameText.enabled = false;
+                // If we have a ghost image, show it. Otherwise, hide the image component.
+                if (emptySlotSprite != null)
+                {
+                    chestIconImage.sprite = emptySlotSprite;
+                    chestIconImage.enabled = true;
+                    chestNameText.text = "EMPTY Slot" ;
+                }
+                else
+                {
+                    chestIconImage.enabled = false; 
+                    chestNameText.enabled = false;
+                 
+                }
+
+               // chestNameText.enabled = false;
                 _chestButton.interactable = false;
             }
         }

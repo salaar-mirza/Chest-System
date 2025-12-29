@@ -10,12 +10,15 @@ namespace ChestSystem.Chests
     {
         [Header("Chest Slots")]
         [SerializeField] private List<ChestSlot> chestSlots;
+        [SerializeField] private ChestSlot chestSlotPrefab; // The blueprint for a new slot
+        [SerializeField] private Transform slotsContainer;  // The UI parent (Content object)
 
         [Header("Available Chests")]
         [SerializeField] private List<ChestScriptableObject> availableChests;
     
         [Header("UI")]
         [SerializeField] private ChestInteractionPopup chestPopup;
+        [SerializeField] private ChestSlotsFullPopup slotsFullPopup;
         [SerializeField] private GameObject undoPopup; // Reference to your new Undo UI Panel
 
         [Header("Testing")]
@@ -35,7 +38,12 @@ namespace ChestSystem.Chests
             chestPopup.OnUnlockWithGemsRequested += OnUnlockWithGemsRequested;
             chestPopup.OnCloseRequested += OnPopupCloseRequested;
 
+            // Subscribe to the new popup events
+            slotsFullPopup.OnAddSlotsRequested += OnAddSlotsRequested;
+            slotsFullPopup.OnCloseRequested += () => slotsFullPopup.HidePopup();
+
             chestPopup.HidePopup();
+            slotsFullPopup.HidePopup();
             if (undoPopup != null) undoPopup.SetActive(false);
 
             if (addChestOnStart)
@@ -50,7 +58,7 @@ namespace ChestSystem.Chests
 
             if (emptySlot == null)
             {
-                Debug.Log("All chest slots are full!");
+                slotsFullPopup.ShowPopup();
                 return;
             }
 
@@ -63,6 +71,20 @@ namespace ChestSystem.Chests
             {
                 Debug.LogWarning("No available chests to add!");
             }
+        }
+
+        private void OnAddSlotsRequested()
+        {
+            // Add 2 new slots
+            for (int i = 0; i < 2; i++)
+            {
+                ChestSlot newSlot = Instantiate(chestSlotPrefab, slotsContainer);
+                newSlot.OnChestSelected += OnChestSlotSelected; // Don't forget to wire up the event!
+                chestSlots.Add(newSlot);
+            }
+            
+            slotsFullPopup.HidePopup();
+            Debug.Log("Expanded Chest Slots by 2!");
         }
 
         private void OnChestSlotSelected(ChestSlot chestSlot)
