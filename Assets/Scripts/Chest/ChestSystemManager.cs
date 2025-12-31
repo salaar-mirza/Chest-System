@@ -20,6 +20,7 @@ namespace ChestSystem.Chests
         [SerializeField] private ChestInteractionPopup chestPopup;
         [SerializeField] private ChestSlotsFullPopup slotsFullPopup;
         [SerializeField] private ChestBusyPopup chestBusyPopup;
+        [SerializeField] private ChestRewardPopup rewardPopup;
         [SerializeField] private GameObject undoPopup; // Reference to your new Undo UI Panel
 
         [Header("Testing")]
@@ -27,7 +28,10 @@ namespace ChestSystem.Chests
         private ICommand _lastCommand; // History buffer (Size 1 for now)
 
         private ChestSlot _selectedChestSlot;
-
+        
+        // Temporary storage for rewards while the popup is open
+        private int _pendingCoins;
+        private int _pendingGems;
         private void Start()
         {
             foreach (ChestSlot slot in chestSlots)
@@ -59,6 +63,11 @@ namespace ChestSystem.Chests
             {
                 chestBusyPopup.OnBusyPopupClose += () => chestBusyPopup.HidePopup();
                 chestBusyPopup.HidePopup();
+            }
+            if (rewardPopup != null)
+            {
+                rewardPopup.OnCollectRequested += OnRewardCollected;
+                rewardPopup.Hide();
             }
 
             if (undoPopup != null) undoPopup.SetActive(false);
@@ -194,19 +203,24 @@ namespace ChestSystem.Chests
 
         private void CollectRewards(ChestSlot slot)
         {
-            int coins = Random.Range(slot.ChestData.MinCoins, slot.ChestData.MaxCoins + 1);
-            int gems = Random.Range(slot.ChestData.MinGems, slot.ChestData.MaxGems + 1);
-
-            // DEPOSIT INTO BANK
-            CurrencyService.Instance.AddCoins(coins);
-            CurrencyService.Instance.AddGems(gems);
+            // 1. Calculate the rewards
+            _pendingCoins = Random.Range(slot.ChestData.MinCoins, slot.ChestData.MaxCoins + 1);
+            _pendingGems = Random.Range(slot.ChestData.MinGems, slot.ChestData.MaxGems + 1);
             
-            Debug.Log($"Rewards Collected! Bank Total -> Coins: {CurrencyService.Instance.Coins}, Gems: {CurrencyService.Instance.Gems}");
-
-            // Clear the slot so it can be used again
-            slot.ClearSlot();
+            // 2. Show the visual popup (Don't give money yet!)
+            rewardPopup.Show(_pendingCoins, _pendingGems);
         }
-        
+
+        private void OnRewardCollected()
+        {
+            // 3. Player clicked "Collect" - Now we deposit the money
+            CurrencyService.Instance.AddCoins(_pendingCoins);
+            CurrencyService.Instance.AddGems(_pendingGems);
+
+            rewardPopup.Hide(); 
+            _selectedChestSlot.ClearSlot();
+        }
+
         private void OnChestTimerFinished(ChestSlot slot)
         {
             // If the popup is currently open for THIS chest, close it immediately.
