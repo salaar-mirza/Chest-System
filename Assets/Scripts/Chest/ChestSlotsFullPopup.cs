@@ -12,12 +12,12 @@ namespace ChestSystem.Chests
         [SerializeField] private Button closeButton;
 
         public event Action OnAddSlotsRequested;
-        public event Action OnCloseRequested;
+        public event Action OnSlotsFullPopupClose;
 
         private void Awake()
         {
             addSlotsButton.onClick.AddListener(() => OnAddSlotsRequested?.Invoke());
-            closeButton.onClick.AddListener(() => OnCloseRequested?.Invoke());
+            closeButton.onClick.AddListener(() => OnSlotsFullPopupClose?.Invoke());
         }
 
         public void ShowPopup() => popupPanel.SetActive(true);

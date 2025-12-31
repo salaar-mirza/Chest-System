@@ -16,6 +16,7 @@ namespace ChestSystem.Chests
         //[SerializeField] private TextMeshProUGUI emptyChestText;
 
         public event Action<ChestSlot> OnChestSelected;
+        public event Action<ChestSlot> OnChestTimerFinished;
         public ChestScriptableObject ChestData { get; private set; }
         public ChestState CurrentState { get; private set; }
     
@@ -126,6 +127,7 @@ namespace ChestSystem.Chests
             chestNameText.text = "OPEN!";
             chestIconImage.sprite = ChestData.UnlockedIcon;
             _unlockTimeRemaining = 0;
+            OnChestTimerFinished?.Invoke(this);
         }
 
         public void ClearSlot()

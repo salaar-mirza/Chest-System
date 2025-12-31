@@ -19,6 +19,7 @@ namespace ChestSystem.Chests
         [Header("UI")]
         [SerializeField] private ChestInteractionPopup chestPopup;
         [SerializeField] private ChestSlotsFullPopup slotsFullPopup;
+        [SerializeField] private ChestBusyPopup chestBusyPopup;
         [SerializeField] private GameObject undoPopup; // Reference to your new Undo UI Panel
 
         [Header("Testing")]
@@ -31,25 +32,42 @@ namespace ChestSystem.Chests
         {
             foreach (ChestSlot slot in chestSlots)
             {
-                slot.OnChestSelected += OnChestSlotSelected;
+                if (slot != null)
+                {
+                    slot.OnChestSelected += OnChestSlotSelected;
+                    slot.OnChestTimerFinished += OnChestTimerFinished;
+                }
             }
 
-            chestPopup.OnStartTimerRequested += OnStartTimerRequested;
-            chestPopup.OnUnlockWithGemsRequested += OnUnlockWithGemsRequested;
-            chestPopup.OnCloseRequested += OnPopupCloseRequested;
+            // Safety Check: Only subscribe if the reference exists
+            if (chestPopup != null)
+            {
+                chestPopup.OnStartTimerRequested += OnStartTimerRequested;
+                chestPopup.OnUnlockWithGemsRequested += OnUnlockWithGemsRequested;
+                chestPopup.OnCloseRequested += OnPopupCloseRequested;
+                chestPopup.HidePopup();
+            }
 
-            // Subscribe to the new popup events
-            slotsFullPopup.OnAddSlotsRequested += OnAddSlotsRequested;
-            slotsFullPopup.OnCloseRequested += () => slotsFullPopup.HidePopup();
+            if (slotsFullPopup != null)
+            {
+                slotsFullPopup.OnAddSlotsRequested += OnAddSlotsRequested;
+                slotsFullPopup.OnSlotsFullPopupClose += () => slotsFullPopup.HidePopup();
+                slotsFullPopup.HidePopup();
+            }
 
-            chestPopup.HidePopup();
-            slotsFullPopup.HidePopup();
+            if (chestBusyPopup != null)
+            {
+                chestBusyPopup.OnBusyPopupClose += () => chestBusyPopup.HidePopup();
+                chestBusyPopup.HidePopup();
+            }
+
             if (undoPopup != null) undoPopup.SetActive(false);
 
             if (addChestOnStart)
             {
                 AddChest();
             }
+            
         }
 
         public void AddChest()
@@ -80,6 +98,7 @@ namespace ChestSystem.Chests
             {
                 ChestSlot newSlot = Instantiate(chestSlotPrefab, slotsContainer);
                 newSlot.OnChestSelected += OnChestSlotSelected; // Don't forget to wire up the event!
+                newSlot.OnChestTimerFinished += OnChestTimerFinished;
                 chestSlots.Add(newSlot);
             }
             
@@ -94,7 +113,7 @@ namespace ChestSystem.Chests
             if (_selectedChestSlot.CurrentState == ChestState.Unlocked)
             {
                 CollectRewards(_selectedChestSlot);
-                // CRITICAL: Once rewards are collected, you cannot Undo the unlock!
+                // CRITICAL: Once rewards are collected, you cannot Undo  unlock!
                 // This prevents the "Infinite Money" exploit.
                 _lastCommand = null; 
                  
@@ -104,7 +123,7 @@ namespace ChestSystem.Chests
             {
                 //chestPopup.ShowPopup(_selectedChestSlot.ChestData);
                 int gemCost = CalculateGemCost(_selectedChestSlot);
-                chestPopup.ShowPopup(_selectedChestSlot.ChestData, gemCost);
+                chestPopup.ShowPopup(_selectedChestSlot.ChestData, gemCost, _selectedChestSlot.CurrentState);
             }
         }
         
@@ -125,6 +144,8 @@ namespace ChestSystem.Chests
             if (isAnyChestUnlocking)
             {
                 Debug.Log("Another chest is already unlocking!");
+                chestPopup.HidePopup(); // Close the interaction menu
+                chestBusyPopup.ShowPopup(); // Show the warning
                 return;
             }
 
@@ -184,6 +205,15 @@ namespace ChestSystem.Chests
 
             // Clear the slot so it can be used again
             slot.ClearSlot();
+        }
+        
+        private void OnChestTimerFinished(ChestSlot slot)
+        {
+            // If the popup is currently open for THIS chest, close it immediately.
+            if (_selectedChestSlot == slot)
+            {
+                chestPopup.HidePopup();
+            }
         }
     }
 }

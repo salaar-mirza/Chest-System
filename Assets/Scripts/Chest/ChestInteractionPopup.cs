@@ -28,11 +28,22 @@ namespace ChestSystem.Chests
             closeButton.onClick.AddListener(() => OnCloseRequested?.Invoke());
         }
 
-        public void ShowPopup(ChestScriptableObject chestData, int gemCost)
+        public void ShowPopup(ChestScriptableObject chestData, int gemCost, ChestState state)   
         {
             chestNameText.text = $"Unlock {chestData.ChestName}?";
             chestIconImage.sprite = chestData.ChestIcon;
             gemCostText.text = gemCost.ToString();
+             
+            if (state == ChestState.Locked)
+            {
+                startTimerButton.gameObject.SetActive(true);
+                unlockWithGemsButton.gameObject.SetActive(false);
+            }
+            else if (state == ChestState.Unlocking)
+            {
+                startTimerButton.gameObject.SetActive(false);
+                unlockWithGemsButton.gameObject.SetActive(true);
+            }
             popupPanel.SetActive(true);
         }
 
