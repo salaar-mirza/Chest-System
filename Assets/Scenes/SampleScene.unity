@@ -523,6 +523,7 @@ GameObject:
   - component: {fileID: 31852415}
   - component: {fileID: 31852414}
   - component: {fileID: 31852416}
+  - component: {fileID: 31852417}
   m_Layer: 5
   m_Name: ChestSlotsFullPopUPPanel
   m_TagString: Untagged
@@ -602,6 +603,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96f91af59d614188bcde369159d0339b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &31852417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 31852412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d558261bfdd4211b6fef9d9fd991738, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   popupPanel: {fileID: 31852412}
   addSlotsButton: {fileID: 1894361311}
   closeButton: {fileID: 1014296433}
@@ -639,7 +652,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 1.0499878, y: 0.000005722}
+  m_AnchoredPosition: {x: 1.0500488, y: 0.000005722}
   m_SizeDelta: {x: -242.1, y: 171.16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &42465629
@@ -1046,12 +1059,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0958c60e646d4aad8f01b51d040fd8a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chestInteractionPopup: {fileID: 1165779319}
-  slotsFullPopup: {fileID: 31852416}
-  chestBusyPopup: {fileID: 1828117876}
-  insufficientGemsPopup: {fileID: 581444092}
-  rewardPopup: {fileID: 740621857}
-  undoPopup: {fileID: 377224923}
+  chestInteractionPopup: {fileID: 1165779323}
+  slotsFullPopup: {fileID: 31852417}
+  chestBusyPopup: {fileID: 1828117879}
+  insufficientGemsPopup: {fileID: 581444093}
+  rewardPopup: {fileID: 740621860}
+  undoPopup: {fileID: 377224927}
 --- !u!224 &171295535 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4083763144992427588, guid: 3a6863242e21e7044aac842edba67af0, type: 3}
@@ -1573,7 +1586,7 @@ GameObject:
   - component: {fileID: 315842828}
   - component: {fileID: 315842827}
   m_Layer: 0
-  m_Name: Chest_Manager
+  m_Name: Chest_Service
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1602,12 +1615,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d1be927aec157e5489be215b75cb6a07, type: 2}
   - {fileID: 11400000, guid: e6b07d4082f058d45afd268a37819e93, type: 2}
   - {fileID: 11400000, guid: f98e370b4bfa4014bb764c91383ecebc, type: 2}
-  chestPopup: {fileID: 1165779319}
-  slotsFullPopup: {fileID: 31852416}
-  chestBusyPopup: {fileID: 1828117876}
-  insufficientGemsPopup: {fileID: 581444092}
-  rewardPopup: {fileID: 740621857}
-  undoPopup: {fileID: 377224923}
   addChestOnStart: 0
 --- !u!4 &315842828
 Transform:
@@ -1732,6 +1739,7 @@ GameObject:
   - component: {fileID: 377224926}
   - component: {fileID: 377224925}
   - component: {fileID: 377224924}
+  - component: {fileID: 377224927}
   m_Layer: 5
   m_Name: UndoPopUP_Panel
   m_TagString: Untagged
@@ -1798,6 +1806,20 @@ RectTransform:
   m_AnchoredPosition: {x: 1.784668, y: 9.5}
   m_SizeDelta: {x: -3.5693, y: 26.968903}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &377224927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377224923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a229dd099634a959f6e3dfc09c7e3fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupPanel: {fileID: 377224923}
+  undoButton: {fileID: 1478732070}
 --- !u!1 &393321512
 GameObject:
   m_ObjectHideFlags: 0
@@ -2818,6 +2840,7 @@ GameObject:
   - component: {fileID: 581444091}
   - component: {fileID: 581444090}
   - component: {fileID: 581444092}
+  - component: {fileID: 581444093}
   m_Layer: 5
   m_Name: ChestInsufficientGems_PopUp
   m_TagString: Untagged
@@ -2894,6 +2917,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 026b95d895f94125861798c0d59b73a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &581444093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 581444088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87fec89bb1cb47b8bff6dff2491f6273, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   popupPanel: {fileID: 581444088}
@@ -3360,6 +3395,7 @@ GameObject:
   - component: {fileID: 740621859}
   - component: {fileID: 740621858}
   - component: {fileID: 740621857}
+  - component: {fileID: 740621860}
   m_Layer: 5
   m_Name: ChestRewardPopup
   m_TagString: Untagged
@@ -3399,10 +3435,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8738573df00f4ab0af6147951a0d7625, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popupRoot: {fileID: 740621855}
-  coinAmountText: {fileID: 1119392535}
-  gemAmountText: {fileID: 1272134864}
-  collectButton: {fileID: 12574822}
 --- !u!114 &740621858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3441,6 +3473,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 740621855}
   m_CullTransparentMesh: 1
+--- !u!114 &740621860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740621855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 451ff6de53e74ee8b7ed6d5a38443cc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupRoot: {fileID: 740621855}
+  coinAmountText: {fileID: 1119392535}
+  gemAmountText: {fileID: 1272134864}
+  collectButton: {fileID: 12574822}
 --- !u!1 &750212701
 GameObject:
   m_ObjectHideFlags: 0
@@ -4790,7 +4838,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1119392534
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5053,6 +5101,7 @@ GameObject:
   - component: {fileID: 1165779322}
   - component: {fileID: 1165779321}
   - component: {fileID: 1165779319}
+  - component: {fileID: 1165779323}
   m_Layer: 5
   m_Name: ' ChestIntaractionPopup_Panel'
   m_TagString: Untagged
@@ -5072,13 +5121,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1755f96d513044dc8e09b4408cbcb50d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popupPanel: {fileID: 1165779318}
-  chestNameText: {fileID: 1725064144}
-  chestIconImage: {fileID: 515559290}
-  gemCostText: {fileID: 393321515}
-  startTimerButton: {fileID: 830391132}
-  unlockWithGemsButton: {fileID: 635273046}
-  closeButton: {fileID: 883865371}
 --- !u!224 &1165779320
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5141,6 +5183,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1165779318}
   m_CullTransparentMesh: 1
+--- !u!114 &1165779323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1165779318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b55d70f31744fb496eb9e8d364a65b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupPanel: {fileID: 1165779318}
+  chestNameText: {fileID: 1725064144}
+  chestIconImage: {fileID: 515559290}
+  gemCostText: {fileID: 393321515}
+  startTimerButton: {fileID: 830391132}
+  unlockWithGemsButton: {fileID: 635273046}
+  closeButton: {fileID: 883865371}
 --- !u!1 &1188959324
 GameObject:
   m_ObjectHideFlags: 0
@@ -6994,6 +7055,7 @@ GameObject:
   - component: {fileID: 1828117878}
   - component: {fileID: 1828117877}
   - component: {fileID: 1828117876}
+  - component: {fileID: 1828117879}
   m_Layer: 5
   m_Name: ChestBusyPopup
   m_TagString: Untagged
@@ -7036,8 +7098,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9f91baf0f4645fb9bc9fee2b00e7b0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  popupPanel: {fileID: 1828117874}
-  closeButton: {fileID: 1513905823}
 --- !u!114 &1828117877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7076,6 +7136,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1828117874}
   m_CullTransparentMesh: 1
+--- !u!114 &1828117879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828117874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd5f516d7ac7489d96ee9708f72344b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  popupPanel: {fileID: 1828117874}
+  closeButton: {fileID: 1513905823}
 --- !u!1 &1894361309
 GameObject:
   m_ObjectHideFlags: 0

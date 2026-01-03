@@ -5,6 +5,10 @@ namespace ChestSystem.Utilities
     public class GenericMonoSingleton<T> : MonoBehaviour where T : GenericMonoSingleton<T>
     {
         private static T _instance;
+        
+        // Safe check that won't create a new object if one doesn't exist
+        public static bool HasInstance => _instance != null;
+        
         public static T Instance
         {
             get

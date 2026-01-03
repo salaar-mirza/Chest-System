@@ -1,10 +1,10 @@
-// Assets/Scripts/Chest/ChestRewardPopup.cs
+// Assets/Scripts/UI/ChestRewardPopup.cs
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
 
-namespace ChestSystem.Chests
+namespace ChestSystem.UI
 {
     public class ChestRewardPopup : MonoBehaviour
     {

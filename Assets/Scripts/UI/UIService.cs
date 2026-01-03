@@ -1,3 +1,4 @@
+// Assets/Scripts/UI/UIService.cs
 using UnityEngine;
 using ChestSystem.Chests;
 using ChestSystem.Main;
@@ -12,7 +13,7 @@ namespace ChestSystem.UI
         [SerializeField] private ChestBusyPopup chestBusyPopup;
         [SerializeField] private ChestInsufficientGemsPopup insufficientGemsPopup;
         [SerializeField] private ChestRewardPopup rewardPopup;
-        [SerializeField] private GameObject undoPopup;
+        [SerializeField] private UndoPopup undoPopup;
 
         private void Start()
         {
@@ -24,6 +25,18 @@ namespace ChestSystem.UI
             events.OnChestBusyRequested.AddListener(ShowBusyPopup);
             events.OnInsufficientGemsRequested.AddListener(ShowInsufficientGemsPopup);
             events.OnRewardPopupRequested.AddListener(ShowRewardPopup);
+            
+            // Forward UI Inputs to EventService
+            chestInteractionPopup.OnStartTimerRequested += () => events.OnStartTimerCommand.InvokeEvent();
+            chestInteractionPopup.OnUnlockWithGemsRequested += () => events.OnUnlockWithGemsCommand.InvokeEvent();
+            slotsFullPopup.OnAddSlotsRequested += () => events.OnAddSlotsCommand.InvokeEvent();
+            rewardPopup.OnCollectRequested += () => events.OnRewardCollectedCommand.InvokeEvent();
+         
+            // Wire up Close Buttons
+            chestInteractionPopup.OnCloseRequested += chestInteractionPopup.HidePopup;
+            slotsFullPopup.OnSlotsFullPopupClose += slotsFullPopup.HidePopup;
+            chestBusyPopup.OnBusyPopupClose += chestBusyPopup.HidePopup;
+            insufficientGemsPopup.OnCloseRequested += insufficientGemsPopup.HidePopup;
 
             // Initialize
             CloseAllPopups();
@@ -31,7 +44,7 @@ namespace ChestSystem.UI
 
         private void OnDestroy()
         {
-            if (GameService.Instance != null)
+            if (GameService.HasInstance)
             {
                 var events = GameService.Instance.EventService;
                 events.OnChestInteractionRequested.RemoveListener(ShowInteractionPopup);
@@ -40,6 +53,11 @@ namespace ChestSystem.UI
                 events.OnInsufficientGemsRequested.RemoveListener(ShowInsufficientGemsPopup);
                 events.OnRewardPopupRequested.RemoveListener(ShowRewardPopup);
             }
+
+            if (chestInteractionPopup != null) chestInteractionPopup.OnCloseRequested -= chestInteractionPopup.HidePopup;
+            if (slotsFullPopup != null) slotsFullPopup.OnSlotsFullPopupClose -= slotsFullPopup.HidePopup;
+            if (chestBusyPopup != null) chestBusyPopup.OnBusyPopupClose -= chestBusyPopup.HidePopup;
+            if (insufficientGemsPopup != null) insufficientGemsPopup.OnCloseRequested -= insufficientGemsPopup.HidePopup;
         }
 
         private void CloseAllPopups()
@@ -49,17 +67,13 @@ namespace ChestSystem.UI
             chestBusyPopup.HidePopup();
             insufficientGemsPopup.HidePopup();
             rewardPopup.Hide();
-            if (undoPopup != null) undoPopup.SetActive(false);
+            if (undoPopup != null) undoPopup.Hide();
         }
 
         // Event Handlers
-        private void ShowInteractionPopup(ChestSlot slot)
+        private void ShowInteractionPopup(ChestSlot slot, int gemCost)
         {
-            // Note: We will need to refactor CalculateGemCost logic later, 
-            // for now we assume the popup can handle basic display or we pass data.
-            // This is a transitional step.
-            // chestInteractionPopup.ShowPopup(slot.ChestData, ...); 
-            // We will fix the arguments in the next step when we decouple the Logic.
+            chestInteractionPopup.ShowPopup(slot.ChestData, gemCost, slot.CurrentState);
         }
 
         private void ShowSlotsFullPopup() => slotsFullPopup.ShowPopup();
@@ -71,7 +85,17 @@ namespace ChestSystem.UI
         private void ShowRewardPopup(int coins, int gems) => rewardPopup.Show(coins, gems);
 
         // Public API for direct access if needed (e.g. Undo)
-        public void ToggleUndoPopup(bool isActive) => undoPopup.SetActive(isActive);
+        public void ToggleUndoPopup(bool isActive)
+        {
+            if (undoPopup != null)
+            {
+                if (isActive) undoPopup.Show();
+                else undoPopup.Hide();
+            }
+        }
         public void HideInteractionPopup() => chestInteractionPopup.HidePopup();
+        
+        // Called by the physical Undo Button in the scene
+        public void OnUndoButtonClicked() => GameService.Instance.EventService.OnUndoCommand.InvokeEvent();
     }
 }

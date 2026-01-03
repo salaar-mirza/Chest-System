@@ -1,10 +1,10 @@
-// Assets/Scripts/Chest/ChestInsufficientGemsPopup.cs
+// Assets/Scripts/UI/ChestInsufficientGemsPopup.cs
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
 
-namespace ChestSystem.Chests
+namespace ChestSystem.UI
 {
     public class ChestInsufficientGemsPopup : MonoBehaviour
     {

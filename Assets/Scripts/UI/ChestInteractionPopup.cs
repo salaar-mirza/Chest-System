@@ -1,10 +1,11 @@
-// Assets/Scripts/Chest/ChestInteractionPopup.cs
+// Assets/Scripts/UI/ChestInteractionPopup.cs
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
+using ChestSystem.Chests;
 
-namespace ChestSystem.Chests
+namespace ChestSystem.UI
 {
     public class ChestInteractionPopup : MonoBehaviour
     {

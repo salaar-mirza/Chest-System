@@ -1,9 +1,9 @@
-// Assets/Scripts/Chest/ChestBusyPopup.cs
+// Assets/Scripts/UI/ChestBusyPopup.cs
 using UnityEngine;
 using UnityEngine.UI;
 using System;
 
-namespace ChestSystem.Chests
+namespace ChestSystem.UI
 {
     public class ChestBusyPopup : MonoBehaviour
     {
