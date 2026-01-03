@@ -30,6 +30,15 @@ namespace ChestSystem.Chests
             _chestButton.onClick.AddListener(OnChestClicked);
         }
 
+        // CLEANUP: Unsubscribe from the button click event when this object is destroyed.
+        private void OnDestroy()
+        {
+            if (_chestButton != null)
+            {
+                _chestButton.onClick.RemoveListener(OnChestClicked);
+            }
+        }
+
         private void Start()
         {
             UpdateView();

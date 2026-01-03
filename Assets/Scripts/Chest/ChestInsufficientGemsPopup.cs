@@ -16,8 +16,19 @@ namespace ChestSystem.Chests
 
         private void Awake()
         {
-            closeButton.onClick.AddListener(() => OnCloseRequested?.Invoke());
+            closeButton.onClick.AddListener(CloseClicked);
         }
+
+        // CLEANUP: Remove listener on destroy
+        private void OnDestroy()
+        {
+            if (closeButton != null)
+            {
+                closeButton.onClick.RemoveListener(CloseClicked);
+            }
+        }
+
+        private void CloseClicked() => OnCloseRequested?.Invoke();
 
         public void ShowPopup(int missingGems)
         {

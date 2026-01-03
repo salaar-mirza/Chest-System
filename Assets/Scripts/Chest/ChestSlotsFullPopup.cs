@@ -16,9 +16,19 @@ namespace ChestSystem.Chests
 
         private void Awake()
         {
-            addSlotsButton.onClick.AddListener(() => OnAddSlotsRequested?.Invoke());
-            closeButton.onClick.AddListener(() => OnSlotsFullPopupClose?.Invoke());
+            addSlotsButton.onClick.AddListener(AddSlotsClicked);
+            closeButton.onClick.AddListener(CloseClicked);
         }
+
+        // CLEANUP: Remove listeners on destroy
+        private void OnDestroy()
+        {
+            if (addSlotsButton != null) addSlotsButton.onClick.RemoveListener(AddSlotsClicked);
+            if (closeButton != null) closeButton.onClick.RemoveListener(CloseClicked);
+        }
+
+        private void AddSlotsClicked() => OnAddSlotsRequested?.Invoke();
+        private void CloseClicked() => OnSlotsFullPopupClose?.Invoke();
 
         public void ShowPopup() => popupPanel.SetActive(true);
         public void HidePopup() => popupPanel.SetActive(false);

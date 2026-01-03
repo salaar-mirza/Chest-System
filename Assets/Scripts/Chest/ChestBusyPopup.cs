@@ -14,8 +14,19 @@ namespace ChestSystem.Chests
 
         private void Awake()
         {
-            closeButton.onClick.AddListener(() => OnBusyPopupClose?.Invoke());
+            closeButton.onClick.AddListener(CloseClicked);
         }
+
+        // CLEANUP: Remove listener on destroy
+        private void OnDestroy()
+        {
+            if (closeButton != null)
+            {
+                closeButton.onClick.RemoveListener(CloseClicked);
+            }
+        }
+
+        private void CloseClicked() => OnBusyPopupClose?.Invoke();
 
         public void ShowPopup() => popupPanel.SetActive(true);
         public void HidePopup() => popupPanel.SetActive(false);

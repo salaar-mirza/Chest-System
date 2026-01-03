@@ -23,10 +23,24 @@ namespace ChestSystem.Chests
 
         private void Awake()
         {
-            startTimerButton.onClick.AddListener(() => OnStartTimerRequested?.Invoke());
-            unlockWithGemsButton.onClick.AddListener(() => OnUnlockWithGemsRequested?.Invoke());
-            closeButton.onClick.AddListener(() => OnCloseRequested?.Invoke());
+            // Refactored to use named methods for cleaner unsubscription
+            startTimerButton.onClick.AddListener(StartTimerClicked);
+            unlockWithGemsButton.onClick.AddListener(UnlockWithGemsClicked);
+            closeButton.onClick.AddListener(CloseClicked);
         }
+
+        // CLEANUP: Remove listeners when destroyed
+        private void OnDestroy()
+        {
+            if (startTimerButton != null) startTimerButton.onClick.RemoveListener(StartTimerClicked);
+            if (unlockWithGemsButton != null) unlockWithGemsButton.onClick.RemoveListener(UnlockWithGemsClicked);
+            if (closeButton != null) closeButton.onClick.RemoveListener(CloseClicked);
+        }
+
+        // Named handler methods
+        private void StartTimerClicked() => OnStartTimerRequested?.Invoke();
+        private void UnlockWithGemsClicked() => OnUnlockWithGemsRequested?.Invoke();
+        private void CloseClicked() => OnCloseRequested?.Invoke();
 
         public void ShowPopup(ChestScriptableObject chestData, int gemCost, ChestState state)   
         {

@@ -18,8 +18,19 @@ namespace ChestSystem.Chests
 
         private void Awake()
         {
-            collectButton.onClick.AddListener(() => OnCollectRequested?.Invoke());
+            collectButton.onClick.AddListener(CollectClicked);
         }
+
+        // CLEANUP: Remove listener on destroy
+        private void OnDestroy()
+        {
+            if (collectButton != null)
+            {
+                collectButton.onClick.RemoveListener(CollectClicked);
+            }
+        }
+
+        private void CollectClicked() => OnCollectRequested?.Invoke();
 
         public void Show(int coins, int gems)
         {

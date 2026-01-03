@@ -56,19 +56,22 @@ namespace ChestSystem.Chests
             if (slotsFullPopup != null)
             {
                 slotsFullPopup.OnAddSlotsRequested += OnAddSlotsRequested;
-                slotsFullPopup.OnSlotsFullPopupClose += () => slotsFullPopup.HidePopup();
+                // Changed from lambda to named method for proper unsubscription
+                slotsFullPopup.OnSlotsFullPopupClose += OnSlotsFullPopupClose;
                 slotsFullPopup.HidePopup();
             }
 
             if (chestBusyPopup != null)
             {
-                chestBusyPopup.OnBusyPopupClose += () => chestBusyPopup.HidePopup();
+                // Changed from lambda to named method for proper unsubscription
+                chestBusyPopup.OnBusyPopupClose += OnBusyPopupClose;
                 chestBusyPopup.HidePopup();
             }
             
             if (insufficientGemsPopup != null)
             {
-                insufficientGemsPopup.OnCloseRequested += () => insufficientGemsPopup.HidePopup();
+                // Changed from lambda to named method for proper unsubscription
+                insufficientGemsPopup.OnCloseRequested += OnInsufficientGemsPopupClose;
                 insufficientGemsPopup.HidePopup();
             }
             
@@ -85,6 +88,49 @@ namespace ChestSystem.Chests
                 AddChest();
             }
             
+        }
+
+        // CLEANUP: When this object is destroyed (e.g., scene change), we MUST unsubscribe from events.
+        // If we don't, the other objects (like ChestSlots) will still try to call methods on this destroyed Manager, causing errors.
+        private void OnDestroy()
+        {
+            foreach (ChestSlot slot in chestSlots)
+            {
+                if (slot != null)
+                {
+                    slot.OnChestSelected -= OnChestSlotSelected;
+                    slot.OnChestTimerFinished -= OnChestTimerFinished;
+                }
+            }
+
+            if (chestPopup != null)
+            {
+                chestPopup.OnStartTimerRequested -= OnStartTimerRequested;
+                chestPopup.OnUnlockWithGemsRequested -= OnUnlockWithGemsRequested;
+                chestPopup.OnCloseRequested -= OnPopupCloseRequested;
+            }
+
+            if (slotsFullPopup != null)
+            {
+                slotsFullPopup.OnAddSlotsRequested -= OnAddSlotsRequested;
+                // Now we can properly unsubscribe!
+                slotsFullPopup.OnSlotsFullPopupClose -= OnSlotsFullPopupClose;
+            }
+            
+            if (chestBusyPopup != null)
+            {
+                chestBusyPopup.OnBusyPopupClose -= OnBusyPopupClose;
+            }
+
+            if (insufficientGemsPopup != null)
+            {
+                insufficientGemsPopup.OnCloseRequested -= OnInsufficientGemsPopupClose;
+            }
+            
+            if (rewardPopup != null)
+            {
+                rewardPopup.OnCollectRequested -= OnRewardCollected;
+            }
         }
 
         public void AddChest()
@@ -213,6 +259,22 @@ namespace ChestSystem.Chests
         private void OnPopupCloseRequested()
         {
             chestPopup.HidePopup();
+        }
+
+        // New named handler methods for popups
+        private void OnSlotsFullPopupClose()
+        {
+            slotsFullPopup.HidePopup();
+        }
+
+        private void OnBusyPopupClose()
+        {
+            chestBusyPopup.HidePopup();
+        }
+
+        private void OnInsufficientGemsPopupClose()
+        {
+            insufficientGemsPopup.HidePopup();
         }
 
         private void CollectRewards(ChestSlot slot)
