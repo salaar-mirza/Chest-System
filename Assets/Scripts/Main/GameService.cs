@@ -1,0 +1,20 @@
+using UnityEngine;
+using ChestSystem.Utilities;
+using ChestSystem.Events;
+
+namespace ChestSystem.Main
+{
+    public class GameService : GenericMonoSingleton<GameService>
+    {
+        // The central hub for all events
+        public EventService EventService { get; private set; }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            
+            // Initialize Services
+            EventService = new EventService();
+        }
+    }
+}
