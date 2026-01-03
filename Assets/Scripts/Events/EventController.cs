@@ -21,4 +21,15 @@ namespace ChestSystem.Events
         public void AddListener(Action listener) => baseEvent += listener;
         public void RemoveListener(Action listener) => baseEvent -= listener;
     }
+    
+    
+    // Helper for 2-argument events
+    public class GameEventController<T, U>
+    {
+        public event System.Action<T, U> baseEvent;
+        public void InvokeEvent(T arg1, U arg2) => baseEvent?.Invoke(arg1, arg2);
+        public void AddListener(System.Action<T, U> listener) => baseEvent += listener;
+        public void RemoveListener(System.Action<T, U> listener) => baseEvent -= listener;
+    }
+    
 }

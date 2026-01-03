@@ -934,6 +934,7 @@ GameObject:
   - component: {fileID: 155103215}
   - component: {fileID: 155103214}
   - component: {fileID: 155103213}
+  - component: {fileID: 155103217}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1033,6 +1034,24 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &155103217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 155103212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0958c60e646d4aad8f01b51d040fd8a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chestInteractionPopup: {fileID: 1165779319}
+  slotsFullPopup: {fileID: 31852416}
+  chestBusyPopup: {fileID: 1828117876}
+  insufficientGemsPopup: {fileID: 581444092}
+  rewardPopup: {fileID: 740621857}
+  undoPopup: {fileID: 377224923}
 --- !u!224 &171295535 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4083763144992427588, guid: 3a6863242e21e7044aac842edba67af0, type: 3}
@@ -1714,7 +1733,7 @@ GameObject:
   - component: {fileID: 377224925}
   - component: {fileID: 377224924}
   m_Layer: 5
-  m_Name: Undo_Panel
+  m_Name: UndoPopUP_Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7594,6 +7613,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2024877217}
   m_CullTransparentMesh: 1
+--- !u!1 &2036597790
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2036597792}
+  - component: {fileID: 2036597791}
+  m_Layer: 0
+  m_Name: GameService
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2036597791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036597790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84a805a3ecaa447a817b948eb5eba6cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <UIService>k__BackingField: {fileID: 155103217}
+--- !u!4 &2036597792
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036597790}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2095557860
 GameObject:
   m_ObjectHideFlags: 0
@@ -7871,3 +7935,4 @@ SceneRoots:
   - {fileID: 970970744}
   - {fileID: 315842828}
   - {fileID: 1396372795}
+  - {fileID: 2036597792}
