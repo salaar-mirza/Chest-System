@@ -20,6 +20,7 @@ namespace ChestSystem.Chests
         [SerializeField] private ChestInteractionPopup chestPopup;
         [SerializeField] private ChestSlotsFullPopup slotsFullPopup;
         [SerializeField] private ChestBusyPopup chestBusyPopup;
+        [SerializeField] private ChestInsufficientGemsPopup insufficientGemsPopup;
         [SerializeField] private ChestRewardPopup rewardPopup;
         [SerializeField] private GameObject undoPopup; // Reference to your new Undo UI Panel
 
@@ -64,6 +65,13 @@ namespace ChestSystem.Chests
                 chestBusyPopup.OnBusyPopupClose += () => chestBusyPopup.HidePopup();
                 chestBusyPopup.HidePopup();
             }
+            
+            if (insufficientGemsPopup != null)
+            {
+                insufficientGemsPopup.OnCloseRequested += () => insufficientGemsPopup.HidePopup();
+                insufficientGemsPopup.HidePopup();
+            }
+            
             if (rewardPopup != null)
             {
                 rewardPopup.OnCollectRequested += OnRewardCollected;
@@ -179,8 +187,14 @@ namespace ChestSystem.Chests
             }
             else
             {
-                Debug.Log("Not enough gems!");
-                // Later, we will replace this with a "Not Enough Gems" popup.
+                int currentGems = CurrencyService.Instance.Gems;
+                int missingGems = cost - currentGems;
+                
+                chestPopup.HidePopup();
+                if (insufficientGemsPopup != null)
+                {
+                    insufficientGemsPopup.ShowPopup(missingGems);
+                }
             }
         }
         

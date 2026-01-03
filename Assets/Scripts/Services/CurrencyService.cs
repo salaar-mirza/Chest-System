@@ -21,7 +21,7 @@ namespace ChestSystem.Services
                 Instance = this;
                 // Initialize with some starter currency for testing
                 AddCoins(1000);
-                AddGems(50);
+                AddGems(0);
             }
             else
             {
