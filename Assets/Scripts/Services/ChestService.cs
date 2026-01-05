@@ -1,19 +1,22 @@
 // Assets/Scripts/Services/ChestService.cs
+
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using ChestSystem.Services;
 using ChestSystem.Patterns.Command;
-using ChestSystem.Chests.Commands;
+using ChestSystem.Chest.Commands;
 using ChestSystem.Main;
-using ChestSystem.Chests;
+using ChestSystem.Chest;
+using Random = UnityEngine.Random;
 
 namespace ChestSystem.Services
 {
     public class ChestService : MonoBehaviour
     {
         [Header("Chest Slots")]
-        [SerializeField] private List<ChestSlot> chestSlots;
-        [SerializeField] private ChestSlot chestSlotPrefab; // The blueprint for a new slot
+        [SerializeField] private List<ChestSlotView> chestSlotViews;
+        [SerializeField] private ChestSlotView chestSlotPrefab; // The blueprint for a new slot
         [SerializeField] private Transform slotsContainer;  // The UI parent (Content object)
 
         [Header("Available Chests")]
@@ -21,8 +24,9 @@ namespace ChestSystem.Services
 
         [Header("Testing")]
         [SerializeField] private bool addChestOnStart = true;
-
-        private ChestSlot _selectedChestSlot;
+        
+        private List<ChestSlotController> _controllers = new List<ChestSlotController>();
+        private ChestSlotController selectedChestSlot;
         
         // Temporary storage for rewards while the popup is open
         private int _pendingCoins;
@@ -38,14 +42,10 @@ namespace ChestSystem.Services
             events.OnAddSlotsCommand.AddListener(OnAddSlotsRequested);
             events.OnRewardCollectedCommand.AddListener(OnRewardCollected);
             events.OnUndoCommand.AddListener(UndoLastAction);
-
-            foreach (ChestSlot slot in chestSlots)
+            // Initialize Controllers for existing views
+            foreach (ChestSlotView view in chestSlotViews)
             {
-                if (slot != null)
-                {
-                    slot.OnChestSelected += OnChestSlotSelected;
-                    slot.OnChestTimerFinished += OnChestTimerFinished;
-                }
+                CreateController(view);
             }
 
             if (addChestOnStart)
@@ -54,9 +54,29 @@ namespace ChestSystem.Services
             }
         }
 
+        private void Update()
+        {
+            // UPDATE MANAGER PATTERN: One loop to rule them all
+            float dt = Time.deltaTime;
+            foreach (var controller in _controllers)
+            {
+                controller.Tick(dt);
+            }
+        }
+
+        private void CreateController(ChestSlotView view)
+        {
+            if(view ==null) return;
+
+            var controller = new ChestSlotController(view);
+            controller.OnChestSelected += OnChestSlotSelected;
+            controller.OnChestTimerFinished += OnChestTimerFinished;
+            _controllers.Add(controller);
+        }
+
         public void AddChest()
         {
-            ChestSlot emptySlot = chestSlots.Find(slot => !slot.IsOccupied);
+            ChestSlotController emptySlot = _controllers.Find(c => c.ChestData == null);
 
             if (emptySlot == null)
             {
@@ -80,31 +100,30 @@ namespace ChestSystem.Services
             // Add 2 new slots
             for (int i = 0; i < 2; i++)
             {
-                ChestSlot newSlot = Instantiate(chestSlotPrefab, slotsContainer);
-                newSlot.OnChestSelected += OnChestSlotSelected; // Don't forget to wire up the event!
-                newSlot.OnChestTimerFinished += OnChestTimerFinished;
-                chestSlots.Add(newSlot);
+                ChestSlotView newView = Instantiate(chestSlotPrefab, slotsContainer);
+                CreateController(newView);
+                chestSlotViews.Add(newView);
             }
             
             Debug.Log("Expanded Chest Slots by 2!");
         }
 
-        private void OnChestSlotSelected(ChestSlot chestSlot)
+        private void OnChestSlotSelected(ChestSlotController chestSlot)
         {
-            _selectedChestSlot = chestSlot;
+            selectedChestSlot = chestSlot;
 
-            if (_selectedChestSlot.CurrentState == ChestState.Unlocked)
+            if (selectedChestSlot.CurrentState == ChestState.Unlocked)
             {
-                CollectRewards(_selectedChestSlot);
+                CollectRewards(selectedChestSlot);
             }
             else
             {
-                int gemCost = CalculateGemCost(_selectedChestSlot);
-                GameService.Instance.EventService.OnChestInteractionRequested.InvokeEvent(_selectedChestSlot, gemCost);
+                int gemCost = CalculateGemCost(selectedChestSlot);
+                GameService.Instance.EventService.OnChestInteractionRequested.InvokeEvent(selectedChestSlot, gemCost);
             }
         }
 
-        private int CalculateGemCost(ChestSlot slot)
+        private int CalculateGemCost(ChestSlotController slot)
         {
             if (slot.CurrentState != ChestState.Unlocking)
                 return 0; // Or a default cost for a locked chest
@@ -116,7 +135,7 @@ namespace ChestSystem.Services
         private void OnStartTimerRequested()
         {
             // Rule: Only one chest can be unlocking at a time
-            bool isAnyChestUnlocking = chestSlots.Exists(slot => slot.CurrentState == ChestState.Unlocking);
+            bool isAnyChestUnlocking = _controllers.Exists(c => c.CurrentState == ChestState.Unlocking);
 
             if (isAnyChestUnlocking)
             {
@@ -125,24 +144,24 @@ namespace ChestSystem.Services
             }
 
             // SAFETY CHECK: Prevent crash if button is clicked without a valid selection
-            if (_selectedChestSlot == null)
+            if (selectedChestSlot == null)
             {
                 GameService.Instance.UIService.HideInteractionPopup();
                 return;
             }
 
-            _selectedChestSlot.StartUnlocking();
+            selectedChestSlot.StartUnlocking();
             GameService.Instance.UIService.HideInteractionPopup();
         }
 
         private void OnUnlockWithGemsRequested()
         {
-            int cost = CalculateGemCost(_selectedChestSlot);
+            int cost = CalculateGemCost(selectedChestSlot);
 
             if (CurrencyService.Instance.HasEnoughGems(cost))
             {
                 // COMMAND PATTERN EXECUTION
-                var command = new InstantUnlockCommand(_selectedChestSlot, cost);
+                var command = new InstantUnlockCommand(selectedChestSlot, cost);
                 command.Execute();
                  
                 _lastCommand = command; // Store it for potential Undo
@@ -170,7 +189,7 @@ namespace ChestSystem.Services
             }
         }
 
-        private void CollectRewards(ChestSlot slot)
+        private void CollectRewards(ChestSlotController slot)
         {
             // 1. Calculate the rewards
             _pendingCoins = Random.Range(slot.ChestData.MinCoins, slot.ChestData.MaxCoins + 1);
@@ -191,13 +210,13 @@ namespace ChestSystem.Services
             CurrencyService.Instance.AddCoins(_pendingCoins);
             CurrencyService.Instance.AddGems(_pendingGems);
 
-            _selectedChestSlot.ClearSlot();
+            selectedChestSlot.ClearSlot();
         }
 
-        private void OnChestTimerFinished(ChestSlot slot)
+        private void OnChestTimerFinished(ChestSlotController slot)
         {
             // If the popup is currently open for THIS chest, close it immediately.
-            if (_selectedChestSlot == slot)
+            if (selectedChestSlot == slot)
             {
                 GameService.Instance.UIService.HideInteractionPopup();
             }
@@ -216,15 +235,13 @@ namespace ChestSystem.Services
                 events.OnUndoCommand.RemoveListener(UndoLastAction);
             }
 
-            if (chestSlots != null)
+            if (_controllers != null)
             {
-                foreach (ChestSlot slot in chestSlots)
+                foreach (var controller  in _controllers)
                 {
-                    if (slot != null)
-                    {
-                        slot.OnChestSelected -= OnChestSlotSelected;
-                        slot.OnChestTimerFinished -= OnChestTimerFinished;
-                    }
+                    controller.OnChestSelected -= OnChestSlotSelected;
+                    controller.OnChestTimerFinished -= OnChestTimerFinished;
+                   
                 }
             }
         }

@@ -3,15 +3,15 @@ using ChestSystem.Patterns.Command;
 using ChestSystem.Services;
 using UnityEngine;
 
-namespace ChestSystem.Chests.Commands
+namespace ChestSystem.Chest.Commands
 {
     public class InstantUnlockCommand : ICommand
     {
-        private readonly ChestSlot _slot;
+        private readonly ChestSlotController _slot;
         private readonly int _cost;
         private readonly float _previousTimeRemaining;
 
-        public InstantUnlockCommand(ChestSlot slot, int cost)
+        public InstantUnlockCommand(ChestSlotController slot, int cost)
         {
             _slot = slot;
             _cost = cost;
@@ -25,7 +25,10 @@ namespace ChestSystem.Chests.Commands
             CurrencyService.Instance.DeductGems(_cost);
             
             // 2. Unlock the chest
-            _slot.ChestTimerFinished();
+            // Note: Controller handles this logic now, we might need to expose a method or use Restore
+            // For instant unlock, we can simulate timer finish
+            _slot.RestoreUnlockingState(0); // Force time to 0
+            _slot.Tick(0); // Force update to trigger finish
         }
 
         public void Undo()

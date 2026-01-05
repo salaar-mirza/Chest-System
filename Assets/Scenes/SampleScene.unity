@@ -1070,17 +1070,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4083763144992427588, guid: 3a6863242e21e7044aac842edba67af0, type: 3}
   m_PrefabInstance: {fileID: 2139254648}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &171295537 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3396187074768892551, guid: 3a6863242e21e7044aac842edba67af0, type: 3}
-  m_PrefabInstance: {fileID: 2139254648}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38f578affceef394ca534ce8c63677f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &196595732
 GameObject:
   m_ObjectHideFlags: 0
@@ -1604,10 +1593,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f3837fe16547e74ea80b334f8a04d26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chestSlots:
+  chestSlotViews:
   - {fileID: 1396358004}
   - {fileID: 1290457874}
-  - {fileID: 171295537}
+  - {fileID: 1525971891}
   - {fileID: 1449831972}
   chestSlotPrefab: {fileID: 3396187074768892551, guid: 3a6863242e21e7044aac842edba67af0, type: 3}
   slotsContainer: {fileID: 1983936788}
@@ -5839,7 +5828,7 @@ GameObject:
   - component: {fileID: 1396372795}
   - component: {fileID: 1396372796}
   m_Layer: 0
-  m_Name: CurrencyManager
+  m_Name: CurrencyService
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6529,6 +6518,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1519195559}
   m_CullTransparentMesh: 1
+--- !u!114 &1525971891 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3396187074768892551, guid: 3a6863242e21e7044aac842edba67af0, type: 3}
+  m_PrefabInstance: {fileID: 2139254648}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f578affceef394ca534ce8c63677f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1633678943
 GameObject:
   m_ObjectHideFlags: 0

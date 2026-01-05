@@ -1,6 +1,6 @@
 // Assets/Scripts/Chest/ChestState.cs
 
-namespace ChestSystem.Chests
+namespace ChestSystem.Chest
 {
     public enum ChestState
     {

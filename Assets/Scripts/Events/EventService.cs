@@ -1,19 +1,19 @@
-using ChestSystem.Chests; // Needed to reference ChestSlot (for now)
+using ChestSystem.Chest; // Needed to reference ChestSlot (for now)
 
 namespace ChestSystem.Events
 {
     public class EventService
     {
         // UI Events
-        public GameEventController<ChestSlot> OnChestSelected { get; private set; }
-       public GameEventController<ChestSlot, int> OnChestInteractionRequested { get; private set; } // Slot, GemCost
+        public GameEventController<ChestSlotView> OnChestSelected { get; private set; }
+        public GameEventController<ChestSlotController, int> OnChestInteractionRequested { get; private set; } // Slot, GemCost
         public GameEventController OnSlotsFullRequested { get; private set; }
         public GameEventController OnChestBusyRequested { get; private set; }
         public GameEventController<int> OnInsufficientGemsRequested { get; private set; }
         public GameEventController<int, int> OnRewardPopupRequested { get; private set; } // Coins, Gems
         
         // Logic Events
-        public GameEventController<ChestSlot> OnChestTimerFinished { get; private set; }
+        public GameEventController<ChestSlotController> OnChestTimerFinished { get; private set; }
         public GameEventController OnCurrencyUpdated { get; private set; }
         
         // Input Events (UI -> Logic)
@@ -25,14 +25,14 @@ namespace ChestSystem.Events
 
         public EventService()
         {
-            OnChestSelected = new GameEventController<ChestSlot>();
-            OnChestInteractionRequested = new GameEventController<ChestSlot,int>();
+            OnChestSelected = new GameEventController<ChestSlotView>();
+            OnChestInteractionRequested = new GameEventController<ChestSlotController,int>();
             OnSlotsFullRequested = new GameEventController();
             OnChestBusyRequested = new GameEventController();
             OnInsufficientGemsRequested = new GameEventController<int>();
             OnRewardPopupRequested = new GameEventController<int, int>();
             
-            OnChestTimerFinished = new GameEventController<ChestSlot>();
+            OnChestTimerFinished = new GameEventController<ChestSlotController>();
             OnCurrencyUpdated = new GameEventController();
             
             OnStartTimerCommand = new GameEventController();

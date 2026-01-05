@@ -51,5 +51,13 @@ namespace ChestSystem.Services
                 OnGemsChanged?.Invoke(Gems);
             }
         }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
     }
 }

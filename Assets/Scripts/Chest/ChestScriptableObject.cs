@@ -1,7 +1,7 @@
 // Assets/Scripts/ChestScriptableObject.cs 
 using UnityEngine;
     
-namespace ChestSystem.Chests
+namespace ChestSystem.Chest
 {
     [CreateAssetMenu(fileName = "NewChest", menuName = "Chests/Chest Scriptable Object")]
     public class ChestScriptableObject : ScriptableObject
