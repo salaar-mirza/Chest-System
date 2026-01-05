@@ -158,7 +158,7 @@ namespace ChestSystem.Services
         {
             int cost = CalculateGemCost(selectedChestSlot);
 
-            if (CurrencyService.Instance.HasEnoughGems(cost))
+            if (GameService.Instance.CurrencyService.HasEnoughGems(cost))
             {
                 // COMMAND PATTERN EXECUTION
                 var command = new InstantUnlockCommand(selectedChestSlot, cost);
@@ -171,7 +171,7 @@ namespace ChestSystem.Services
             }
             else
             {
-                int currentGems = CurrencyService.Instance.Gems;
+                int currentGems = GameService.Instance.CurrencyService.Gems;
                 int missingGems = cost - currentGems;
                 
                 GameService.Instance.UIService.HideInteractionPopup();
@@ -207,8 +207,8 @@ namespace ChestSystem.Services
         private void OnRewardCollected()
         {
             // 3. Player clicked "Collect" - Now we deposit the money
-            CurrencyService.Instance.AddCoins(_pendingCoins);
-            CurrencyService.Instance.AddGems(_pendingGems);
+            GameService.Instance.CurrencyService.AddCoins(_pendingCoins);
+            GameService.Instance.CurrencyService.AddGems(_pendingGems);
 
             selectedChestSlot.ClearSlot();
         }

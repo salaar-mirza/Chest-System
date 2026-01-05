@@ -7717,6 +7717,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <UIService>k__BackingField: {fileID: 155103217}
+  <CurrencyService>k__BackingField: {fileID: 1396372796}
 --- !u!4 &2036597792
 Transform:
   m_ObjectHideFlags: 0

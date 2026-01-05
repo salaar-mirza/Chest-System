@@ -2,6 +2,7 @@
 using ChestSystem.Patterns.Command;
 using ChestSystem.Services;
 using UnityEngine;
+using ChestSystem.Main;
 
 namespace ChestSystem.Chest.Commands
 {
@@ -22,7 +23,7 @@ namespace ChestSystem.Chest.Commands
         public void Execute()
         {
             // 1. Pay the cost
-            CurrencyService.Instance.DeductGems(_cost);
+            GameService.Instance.CurrencyService.DeductGems(_cost);
             
             // 2. Unlock the chest
             // Note: Controller handles this logic now, we might need to expose a method or use Restore
@@ -34,7 +35,7 @@ namespace ChestSystem.Chest.Commands
         public void Undo()
         {
             // 1. Refund the cost
-            CurrencyService.Instance.AddGems(_cost);
+            GameService.Instance.CurrencyService.AddGems(_cost);
 
             // 2. Restore the chest to its previous state
             _slot.RestoreUnlockingState(_previousTimeRemaining);

@@ -6,8 +6,6 @@ namespace ChestSystem.Services
 {
     public class CurrencyService : MonoBehaviour
     {
-        public static CurrencyService Instance { get; private set; }
-
         public int Coins { get; private set; }
         public int Gems { get; private set; }
 
@@ -16,17 +14,9 @@ namespace ChestSystem.Services
 
         private void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-                // Initialize with some starter currency for testing
-                AddCoins(1000);
-                AddGems(0);
-            }
-            else
-            {
-                Destroy(gameObject);
-            }
+            // Initialize with some starter currency for testing
+            AddCoins(10);
+            AddGems(1);
         }
 
         public void AddCoins(int amount)
@@ -49,14 +39,6 @@ namespace ChestSystem.Services
             {
                 Gems -= amount;
                 OnGemsChanged?.Invoke(Gems);
-            }
-        }
-
-        private void OnDestroy()
-        {
-            if (Instance == this)
-            {
-                Instance = null;
             }
         }
     }

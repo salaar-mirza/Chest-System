@@ -2,6 +2,7 @@
 using UnityEngine;
 using TMPro;
 using ChestSystem.Services;
+using ChestSystem.Main;
 
 namespace ChestSystem.UI
 {
@@ -14,20 +15,20 @@ namespace ChestSystem.UI
         private void Start()
         {
             // Subscribe to the bank's updates
-            CurrencyService.Instance.OnCoinsChanged += UpdateCoinsText;
-            CurrencyService.Instance.OnGemsChanged += UpdateGemsText;
+            GameService.Instance.CurrencyService.OnCoinsChanged += UpdateCoinsText;
+            GameService.Instance.CurrencyService.OnGemsChanged += UpdateGemsText;
 
             // Initialize text
-            UpdateCoinsText(CurrencyService.Instance.Coins);
-            UpdateGemsText(CurrencyService.Instance.Gems);
+            UpdateCoinsText(GameService.Instance.CurrencyService.Coins);
+            UpdateGemsText(GameService.Instance.CurrencyService.Gems);
         }
 
         private void OnDestroy()
         {
-            if (CurrencyService.Instance != null)
+            if (GameService.HasInstance)
             {
-                CurrencyService.Instance.OnCoinsChanged -= UpdateCoinsText;
-                CurrencyService.Instance.OnGemsChanged -= UpdateGemsText;
+                GameService.Instance.CurrencyService.OnCoinsChanged -= UpdateCoinsText;
+                GameService.Instance.CurrencyService.OnGemsChanged -= UpdateGemsText;
             }
         }
 

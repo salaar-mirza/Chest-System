@@ -2,6 +2,7 @@ using UnityEngine;
 using ChestSystem.Utilities;
 using ChestSystem.Events;
 using ChestSystem.UI;
+using ChestSystem.Services;
 
 namespace ChestSystem.Main
 {
@@ -10,6 +11,7 @@ namespace ChestSystem.Main
         // The central hub for all events
         public EventService EventService { get; private set; }
         [field: SerializeField] public UIService UIService { get; private set; }
+        [field: SerializeField] public CurrencyService CurrencyService { get; private set; }
 
         protected override void Awake()
         {
