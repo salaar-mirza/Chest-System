@@ -14,20 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Sounds:
   - Type: 0
-    Clip: {fileID: 8300000, guid: a14d0a51ed48ced478f6d81a5c3f527c, type: 3}
-    Volume: 0.5
-  - Type: 0
-    Clip: {fileID: 0}
-    Volume: 0
-  - Type: 0
-    Clip: {fileID: 0}
-    Volume: 0
-  - Type: 0
-    Clip: {fileID: 0}
-    Volume: 0
-  - Type: 0
-    Clip: {fileID: 0}
-    Volume: 0
-  - Type: 0
-    Clip: {fileID: 0}
-    Volume: 0
+    Clip: {fileID: 8300000, guid: b47afadd1ad418741a316f2326b45eec, type: 3}
+    Volume: 0.3
+  - Type: 1
+    Clip: {fileID: 8300000, guid: afbfb4b34b36c3344a788ee9ce0658a4, type: 3}
+    Volume: 1
+  - Type: 2
+    Clip: {fileID: 8300000, guid: 8b010700b4437fe4586a19a5a80488e6, type: 3}
+    Volume: 1
+  - Type: 8
+    Clip: {fileID: 8300000, guid: 3b2a9b03f32724c45ae10807a33a723f, type: 3}
+    Volume: 1
+  - Type: 6
+    Clip: {fileID: 8300000, guid: be20b4f97428d9e41b93f9133805eb80, type: 3}
+    Volume: 1
+  - Type: 7
+    Clip: {fileID: 8300000, guid: d7bfd8ffdc243304caedc4eb742c6983, type: 3}
+    Volume: 1
+  - Type: 9
+    Clip: {fileID: 8300000, guid: dd3f35a2c699cde469b2346fc6e200fe, type: 3}
+    Volume: 1

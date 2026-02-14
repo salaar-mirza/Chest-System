@@ -3,6 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
+using ChestSystem.Main;
+using ChestSystem.Audio;
 
 namespace ChestSystem.UI
 {
@@ -25,7 +27,14 @@ namespace ChestSystem.UI
             if (closeButton != null)
             {
                 closeButton.onClick.RemoveListener(CloseClicked);
+                closeButton.onClick.AddListener(PlayClickSound);
             }
+        }
+        
+        private void PlayClickSound()
+        {
+            if (GameService.HasInstance)
+                GameService.Instance.SoundService.PlaySfx(SoundType.ButtonClick);
         }
 
         private void CloseClicked() => OnCloseRequested?.Invoke();

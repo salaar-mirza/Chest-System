@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
+using ChestSystem.Main;
+using ChestSystem.Audio;
+
 
 namespace ChestSystem.UI
 {
@@ -19,6 +22,13 @@ namespace ChestSystem.UI
         private void Awake()
         {
             collectButton.onClick.AddListener(CollectClicked);
+            collectButton.onClick.AddListener(PlayClickSound);
+        }
+
+        private void PlayClickSound()
+        {
+            if (GameService.HasInstance)
+                GameService.Instance.SoundService.PlaySfx(SoundType.RewardCollect);
         }
 
         // CLEANUP: Remove listener on destroy

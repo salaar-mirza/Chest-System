@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using ChestSystem.Main;
+using ChestSystem.Audio;
 
 namespace ChestSystem.UI
 {
@@ -14,6 +15,13 @@ namespace ChestSystem.UI
             // Directly wire the button to the Global Event Service
             undoButton.onClick.AddListener(() => 
                 GameService.Instance.EventService.OnUndoCommand.InvokeEvent());
+            undoButton.onClick.AddListener(PlayClickSound);
+        }
+
+        private void PlayClickSound()
+        {
+            if (GameService.HasInstance)
+                GameService.Instance.SoundService.PlaySfx(SoundType.ButtonClick);
         }
 
         public void Show() => popupPanel.SetActive(true);

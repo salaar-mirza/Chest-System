@@ -10,7 +10,8 @@ namespace ChestSystem.Audio
         ChestStartTimer,
         ChestInstantUnlock,
         RewardCollect,
+        CollectRewardPopUp,
         Error,
-        Success
+        AddChest,
     }
 }

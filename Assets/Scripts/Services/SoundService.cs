@@ -33,9 +33,9 @@ namespace ChestSystem.Services
             // UI / Feedback Events
             events.OnChestInteractionRequested.AddListener(OnPopupOpen);
             events.OnRewardPopupRequested.AddListener(OnRewardPopupOpen);
-            events.OnInsufficientGemsRequested.AddListener(OnError);
-            events.OnChestBusyRequested.AddListener(OnError);
-            events.OnSlotsFullRequested.AddListener(OnError);
+            events.OnInsufficientGemsRequested.AddListener(OnInsufficientGemsPopupOpen);
+            events.OnChestBusyRequested.AddListener(OnGenericPopupOpen);
+            events.OnSlotsFullRequested.AddListener(OnSlotsFullError);
         }
 
         private void OnDestroy()
@@ -51,9 +51,9 @@ namespace ChestSystem.Services
                 
                 events.OnChestInteractionRequested.RemoveListener(OnPopupOpen);
                 events.OnRewardPopupRequested.RemoveListener(OnRewardPopupOpen);
-                events.OnInsufficientGemsRequested.RemoveListener(OnError);
-                events.OnChestBusyRequested.RemoveListener(OnError);
-                events.OnSlotsFullRequested.RemoveListener(OnError);
+                events.OnInsufficientGemsRequested.RemoveListener(OnInsufficientGemsPopupOpen);
+                events.OnChestBusyRequested.RemoveListener(OnGenericPopupOpen);
+                events.OnSlotsFullRequested.RemoveListener(OnSlotsFullError);
             }
         }
 
@@ -61,13 +61,15 @@ namespace ChestSystem.Services
         private void OnStartTimer() => PlaySfx(SoundType.ChestStartTimer);
         private void OnUnlockWithGems() => PlaySfx(SoundType.ChestInstantUnlock);
         private void OnRewardCollected() => PlaySfx(SoundType.RewardCollect);
-        private void OnAddSlots() => PlaySfx(SoundType.Success);
+        private void OnAddSlots() => PlaySfx(SoundType.AddChest);
         private void OnUndo() => PlaySfx(SoundType.ButtonClick);
         
         private void OnPopupOpen(ChestSlotController slot, int cost) => PlaySfx(SoundType.PopupOpen);
-        private void OnRewardPopupOpen(int coins, int gems) => PlaySfx(SoundType.PopupOpen);
-        private void OnError(int amount) => PlaySfx(SoundType.Error); // Overload for Insufficient Gems
-        private void OnError() => PlaySfx(SoundType.Error); // Overload for generic error
+        private void OnRewardPopupOpen(int coins, int gems) => PlaySfx(SoundType.CollectRewardPopUp);
+
+        private void OnGenericPopupOpen() => PlaySfx(SoundType.PopupOpen);
+        private void OnInsufficientGemsPopupOpen(int amount) => PlaySfx(SoundType.Error);
+        private void OnSlotsFullError() => PlaySfx(SoundType.Error);
 
         // Audio Logic
         public void PlaySfx(SoundType type)

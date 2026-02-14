@@ -2,6 +2,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using ChestSystem.Main;
+using ChestSystem.Audio;
 
 namespace ChestSystem.UI
 {
@@ -18,8 +20,16 @@ namespace ChestSystem.UI
         {
             addSlotsButton.onClick.AddListener(AddSlotsClicked);
             closeButton.onClick.AddListener(CloseClicked);
+            addSlotsButton.onClick.AddListener(PlayClickSound);
+            closeButton.onClick.AddListener(PlayClickSound);
         }
 
+        private void PlayClickSound()
+        {
+            if (GameService.HasInstance)
+                GameService.Instance.SoundService.PlaySfx(SoundType.ButtonClick);
+        }
+        
         // CLEANUP: Remove listeners on destroy
         private void OnDestroy()
         {

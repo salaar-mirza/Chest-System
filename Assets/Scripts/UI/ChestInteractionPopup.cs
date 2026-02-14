@@ -4,6 +4,8 @@ using UnityEngine.UI;
 using TMPro;
 using System;
 using ChestSystem.Chest;
+using ChestSystem.Main;
+using ChestSystem.Audio;
 
 namespace ChestSystem.UI
 {
@@ -28,6 +30,14 @@ namespace ChestSystem.UI
             startTimerButton.onClick.AddListener(StartTimerClicked);
             unlockWithGemsButton.onClick.AddListener(UnlockWithGemsClicked);
             closeButton.onClick.AddListener(CloseClicked);
+            startTimerButton.onClick.AddListener(PlayClickSound);
+            unlockWithGemsButton.onClick.AddListener(PlayClickSound);
+            closeButton.onClick.AddListener(PlayClickSound);
+        }
+        private void PlayClickSound()
+        {
+            if (GameService.HasInstance)
+                GameService.Instance.SoundService.PlaySfx(SoundType.ButtonClick);
         }
 
         // CLEANUP: Remove listeners when destroyed
