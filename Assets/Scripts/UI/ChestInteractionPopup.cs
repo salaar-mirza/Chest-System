@@ -20,9 +20,9 @@ namespace ChestSystem.UI
         [SerializeField] private Button unlockWithGemsButton;
         [SerializeField] private Button closeButton;
 
-        public event Action OnStartTimerRequested;
-        public event Action OnUnlockWithGemsRequested;
-        public event Action OnCloseRequested;
+        public event Action OnStartTimerLocalEvent;
+        public event Action OnUnlockWithGemsLocalEvent;
+        public event Action OnCloseLocalEvent;
 
         private void Awake()
         {
@@ -49,9 +49,9 @@ namespace ChestSystem.UI
         }
 
         // Named handler methods
-        private void StartTimerClicked() => OnStartTimerRequested?.Invoke();
-        private void UnlockWithGemsClicked() => OnUnlockWithGemsRequested?.Invoke();
-        private void CloseClicked() => OnCloseRequested?.Invoke();
+        private void StartTimerClicked() => OnStartTimerLocalEvent?.Invoke();
+        private void UnlockWithGemsClicked() => OnUnlockWithGemsLocalEvent?.Invoke();
+        private void CloseClicked() => OnCloseLocalEvent?.Invoke();
 
         public void ShowPopup(ChestScriptableObject chestData, int gemCost, ChestState state)   
         {

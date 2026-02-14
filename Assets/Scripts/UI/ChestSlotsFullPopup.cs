@@ -13,8 +13,8 @@ namespace ChestSystem.UI
         [SerializeField] private Button addSlotsButton;
         [SerializeField] private Button closeButton;
 
-        public event Action OnAddSlotsRequested;
-        public event Action OnSlotsFullPopupClose;
+        public event Action OnAddSlotsLocalEvent;
+        public event Action OnSlotsFullPopupCloseLocalEvent;
 
         private void Awake()
         {
@@ -37,8 +37,8 @@ namespace ChestSystem.UI
             if (closeButton != null) closeButton.onClick.RemoveListener(CloseClicked);
         }
 
-        private void AddSlotsClicked() => OnAddSlotsRequested?.Invoke();
-        private void CloseClicked() => OnSlotsFullPopupClose?.Invoke();
+        private void AddSlotsClicked() => OnAddSlotsLocalEvent?.Invoke();
+        private void CloseClicked() => OnSlotsFullPopupCloseLocalEvent?.Invoke();
 
         public void ShowPopup() => popupPanel.SetActive(true);
         public void HidePopup() => popupPanel.SetActive(false);

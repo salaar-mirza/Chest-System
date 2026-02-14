@@ -8,6 +8,7 @@ namespace ChestSystem.UI
     public class UIService : MonoBehaviour
     {
         [Header("Popups")]
+        [SerializeField] private LandingPagePopup landingPagePopup;
         [SerializeField] private ChestInteractionPopup chestInteractionPopup;
         [SerializeField] private ChestSlotsFullPopup slotsFullPopup;
         [SerializeField] private ChestBusyPopup chestBusyPopup;
@@ -17,56 +18,66 @@ namespace ChestSystem.UI
 
         private void Start()
         {
-            // Subscribe to Global Events
+            // --- 1. Global Events (Logic -> UI) ---
+            // Listening to the Game Logic to know when to show popups
             var events = GameService.Instance.EventService;
 
-            events.OnChestInteractionRequested.AddListener(ShowInteractionPopup);
-            events.OnSlotsFullRequested.AddListener(ShowSlotsFullPopup);
-            events.OnChestBusyRequested.AddListener(ShowBusyPopup);
-            events.OnInsufficientGemsRequested.AddListener(ShowInsufficientGemsPopup);
-            events.OnRewardPopupRequested.AddListener(ShowRewardPopup);
+            events.OnChestInteractionGlobalEvent.AddListener(ShowInteractionPopup);
+            events.OnSlotsFullGlobalEvent.AddListener(ShowSlotsFullPopup);
+            events.OnChestBusyGlobalEvent.AddListener(ShowBusyPopup);
+            events.OnInsufficientGemsGlobalEvent.AddListener(ShowInsufficientGemsPopup);
+            events.OnRewardPopupGlobalEvent.AddListener(ShowRewardPopup);
+            events.OnEnterHubCommand.AddListener(HideLandingPage);
             
-            // Forward UI Inputs to EventService
-            chestInteractionPopup.OnStartTimerRequested += OnStartTimerInput;
-            chestInteractionPopup.OnUnlockWithGemsRequested += OnUnlockWithGemsInput;
-            slotsFullPopup.OnAddSlotsRequested += OnAddSlotsInput;
-            rewardPopup.OnCollectRequested += OnRewardCollectedInput;
+            // --- 2. Local Inputs (UI -> Logic) ---
+            // Listening to UI buttons to fire Commands to the Game Logic
+            chestInteractionPopup.OnStartTimerLocalEvent += OnStartTimerInput;
+            chestInteractionPopup.OnUnlockWithGemsLocalEvent += OnUnlockWithGemsInput;
+            slotsFullPopup.OnAddSlotsLocalEvent += OnAddSlotsInput;
+            rewardPopup.OnCollectLocalEvent += OnRewardCollectedInput;
+            if (landingPagePopup != null) landingPagePopup.OnContinueLocalEvent += OnContinueInput;
          
-            // Wire up Close Buttons
-            chestInteractionPopup.OnCloseRequested += chestInteractionPopup.HidePopup;
-            slotsFullPopup.OnSlotsFullPopupClose += slotsFullPopup.HidePopup;
-            chestBusyPopup.OnBusyPopupClose += chestBusyPopup.HidePopup;
-            insufficientGemsPopup.OnCloseRequested += insufficientGemsPopup.HidePopup;
-            
-            // FIX: Close the reward popup immediately when "Collect" is clicked
-            rewardPopup.OnCollectRequested += rewardPopup.Hide;
+            // --- 3. Local UI Logic (UI -> UI) ---
+            // Listening to UI buttons to handle purely visual changes (Closing popups)
+            chestInteractionPopup.OnCloseLocalEvent += chestInteractionPopup.HidePopup;
+            slotsFullPopup.OnSlotsFullPopupCloseLocalEvent += slotsFullPopup.HidePopup;
+            chestBusyPopup.OnBusyPopupCloseLocalEvent += chestBusyPopup.HidePopup;
+            insufficientGemsPopup.OnCloseLocalEvent += insufficientGemsPopup.HidePopup;
+            rewardPopup.OnCollectLocalEvent += rewardPopup.Hide; // Close immediately on collect
 
-            // Initialize
+            // --- Initialization ---
             CloseAllPopups();
+            // Show the Initial View (After Match Placeholder)
+            if (landingPagePopup != null) landingPagePopup.Show();
         }
 
         private void OnDestroy()
         {
+            // --- 1. Global Events ---
             if (GameService.HasInstance)
             {
                 var events = GameService.Instance.EventService;
-                events.OnChestInteractionRequested.RemoveListener(ShowInteractionPopup);
-                events.OnSlotsFullRequested.RemoveListener(ShowSlotsFullPopup);
-                events.OnChestBusyRequested.RemoveListener(ShowBusyPopup);
-                events.OnInsufficientGemsRequested.RemoveListener(ShowInsufficientGemsPopup);
-                events.OnRewardPopupRequested.RemoveListener(ShowRewardPopup);
+                events.OnChestInteractionGlobalEvent.RemoveListener(ShowInteractionPopup);
+                events.OnSlotsFullGlobalEvent.RemoveListener(ShowSlotsFullPopup);
+                events.OnChestBusyGlobalEvent.RemoveListener(ShowBusyPopup);
+                events.OnInsufficientGemsGlobalEvent.RemoveListener(ShowInsufficientGemsPopup);
+                events.OnRewardPopupGlobalEvent.RemoveListener(ShowRewardPopup);
+                events.OnEnterHubCommand.RemoveListener(HideLandingPage);
             }
 
-            if (chestInteractionPopup != null) chestInteractionPopup.OnCloseRequested -= chestInteractionPopup.HidePopup;
-            if (slotsFullPopup != null) slotsFullPopup.OnSlotsFullPopupClose -= slotsFullPopup.HidePopup;
-            if (chestBusyPopup != null) chestBusyPopup.OnBusyPopupClose -= chestBusyPopup.HidePopup;
-            if (insufficientGemsPopup != null) insufficientGemsPopup.OnCloseRequested -= insufficientGemsPopup.HidePopup;
-            if (rewardPopup != null) rewardPopup.OnCollectRequested -= rewardPopup.Hide;
-            
-            if (chestInteractionPopup != null) chestInteractionPopup.OnStartTimerRequested -= OnStartTimerInput;
-            if (chestInteractionPopup != null) chestInteractionPopup.OnUnlockWithGemsRequested -= OnUnlockWithGemsInput;
-            if (slotsFullPopup != null) slotsFullPopup.OnAddSlotsRequested -= OnAddSlotsInput;
-            if (rewardPopup != null) rewardPopup.OnCollectRequested -= OnRewardCollectedInput;
+            // --- 2. Local Inputs ---
+            if (chestInteractionPopup != null) chestInteractionPopup.OnStartTimerLocalEvent -= OnStartTimerInput;
+            if (chestInteractionPopup != null) chestInteractionPopup.OnUnlockWithGemsLocalEvent -= OnUnlockWithGemsInput;
+            if (slotsFullPopup != null) slotsFullPopup.OnAddSlotsLocalEvent -= OnAddSlotsInput;
+            if (rewardPopup != null) rewardPopup.OnCollectLocalEvent -= OnRewardCollectedInput;
+            if (landingPagePopup != null) landingPagePopup.OnContinueLocalEvent -= OnContinueInput;
+
+            // --- 3. Local UI Logic ---
+            if (chestInteractionPopup != null) chestInteractionPopup.OnCloseLocalEvent -= chestInteractionPopup.HidePopup;
+            if (slotsFullPopup != null) slotsFullPopup.OnSlotsFullPopupCloseLocalEvent -= slotsFullPopup.HidePopup;
+            if (chestBusyPopup != null) chestBusyPopup.OnBusyPopupCloseLocalEvent -= chestBusyPopup.HidePopup;
+            if (insufficientGemsPopup != null) insufficientGemsPopup.OnCloseLocalEvent -= insufficientGemsPopup.HidePopup;
+            if (rewardPopup != null) rewardPopup.OnCollectLocalEvent -= rewardPopup.Hide;
         }
 
         private void CloseAllPopups()
@@ -77,6 +88,8 @@ namespace ChestSystem.UI
 
         // Helper to ensure mutual exclusivity of popups (preventing overlaps).
         // Note: UndoPopup is excluded because it can coexist with other states.
+        
+        
         private void HideAllModalPopups()
         {
             chestInteractionPopup.HidePopup();
@@ -87,6 +100,8 @@ namespace ChestSystem.UI
         }
 
         // Event Handlers
+
+
         private void ShowInteractionPopup(ChestSlotController slot, int gemCost)
         {
             HideAllModalPopups();
@@ -128,13 +143,18 @@ namespace ChestSystem.UI
         }
         public void HideInteractionPopup() => chestInteractionPopup.HidePopup();
         
+        // Input Forwarding Methods
         // Called by the physical Undo Button in the scene
         public void OnUndoButtonClicked() => GameService.Instance.EventService.OnUndoCommand.InvokeEvent();
-
-        // Input Forwarding Methods
+        
         private void OnStartTimerInput() => GameService.Instance.EventService.OnStartTimerCommand.InvokeEvent();
         private void OnUnlockWithGemsInput() => GameService.Instance.EventService.OnUnlockWithGemsCommand.InvokeEvent();
         private void OnAddSlotsInput() => GameService.Instance.EventService.OnAddSlotsCommand.InvokeEvent();
         private void OnRewardCollectedInput() => GameService.Instance.EventService.OnRewardCollectedCommand.InvokeEvent();
+        private void OnContinueInput() => GameService.Instance.EventService.OnEnterHubCommand.InvokeEvent();
+        private void HideLandingPage()
+        {
+            if (landingPagePopup != null) landingPagePopup.Hide();
+        }
     }
 }

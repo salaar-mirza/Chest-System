@@ -80,7 +80,7 @@ namespace ChestSystem.Services
 
             if (emptySlot == null)
             {
-                GameService.Instance.EventService.OnSlotsFullRequested.InvokeEvent();
+                GameService.Instance.EventService.OnSlotsFullGlobalEvent.InvokeEvent();
                 return;
             }
 
@@ -88,6 +88,7 @@ namespace ChestSystem.Services
             {
                 ChestScriptableObject randomChest = availableChests[Random.Range(0, availableChests.Count)];
                 emptySlot.SetChest(randomChest);
+                GameService.Instance.EventService.OnChestAddedGlobalEvent.InvokeEvent();
             }
             else
             {
@@ -119,7 +120,7 @@ namespace ChestSystem.Services
             else
             {
                 int gemCost = CalculateGemCost(selectedChestSlot);
-                GameService.Instance.EventService.OnChestInteractionRequested.InvokeEvent(selectedChestSlot, gemCost);
+                GameService.Instance.EventService.OnChestInteractionGlobalEvent.InvokeEvent(selectedChestSlot, gemCost);
             }
         }
 
@@ -139,7 +140,7 @@ namespace ChestSystem.Services
 
             if (isAnyChestUnlocking)
             {
-                GameService.Instance.EventService.OnChestBusyRequested.InvokeEvent();
+                GameService.Instance.EventService.OnChestBusyGlobalEvent.InvokeEvent();
                 return;
             }
 
@@ -175,7 +176,7 @@ namespace ChestSystem.Services
                 int missingGems = cost - currentGems;
                 
                 GameService.Instance.UIService.HideInteractionPopup();
-                GameService.Instance.EventService.OnInsufficientGemsRequested.InvokeEvent(missingGems);
+                GameService.Instance.EventService.OnInsufficientGemsGlobalEvent.InvokeEvent(missingGems);
             }
         }
         
@@ -196,7 +197,7 @@ namespace ChestSystem.Services
             _pendingGems = Random.Range(slot.ChestData.MinGems, slot.ChestData.MaxGems + 1);
             
             // 2. Show the visual popup (Don't give money yet!)
-            GameService.Instance.EventService.OnRewardPopupRequested.InvokeEvent(_pendingCoins, _pendingGems);
+            GameService.Instance.EventService.OnRewardPopupGlobalEvent.InvokeEvent(_pendingCoins, _pendingGems);
             
             // CRITICAL: Once rewards are collected, you cannot Undo the unlock!
             // This prevents the "Infinite Money" exploit.

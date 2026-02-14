@@ -13,7 +13,7 @@ namespace ChestSystem.UI
         [SerializeField] private GameObject popupPanel;
         [SerializeField] private Button closeButton;
 
-        public event Action OnBusyPopupClose;
+        public event Action OnBusyPopupCloseLocalEvent;
 
         private void Awake()
         {
@@ -36,7 +36,7 @@ namespace ChestSystem.UI
                 GameService.Instance.SoundService.PlaySfx(SoundType.ButtonClick);
         }
         
-        private void CloseClicked() => OnBusyPopupClose?.Invoke();
+        private void CloseClicked() => OnBusyPopupCloseLocalEvent?.Invoke();
 
         public void ShowPopup() => popupPanel.SetActive(true);
         public void HidePopup() => popupPanel.SetActive(false);

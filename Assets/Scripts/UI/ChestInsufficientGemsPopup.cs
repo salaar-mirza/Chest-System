@@ -14,7 +14,7 @@ namespace ChestSystem.UI
         [SerializeField] private TextMeshProUGUI infoText;
         [SerializeField] private Button closeButton;
 
-        public event Action OnCloseRequested;
+        public event Action OnCloseLocalEvent;
 
         private void Awake()
         {
@@ -37,7 +37,7 @@ namespace ChestSystem.UI
                 GameService.Instance.SoundService.PlaySfx(SoundType.ButtonClick);
         }
 
-        private void CloseClicked() => OnCloseRequested?.Invoke();
+        private void CloseClicked() => OnCloseLocalEvent?.Invoke();
 
         public void ShowPopup(int missingGems)
         {

@@ -17,7 +17,7 @@ namespace ChestSystem.UI
         [SerializeField] private TextMeshProUGUI gemAmountText;
         [SerializeField] private Button collectButton;
 
-        public event Action OnCollectRequested;
+        public event Action OnCollectLocalEvent;
 
         private void Awake()
         {
@@ -40,7 +40,7 @@ namespace ChestSystem.UI
             }
         }
 
-        private void CollectClicked() => OnCollectRequested?.Invoke();
+        private void CollectClicked() => OnCollectLocalEvent?.Invoke();
 
         public void Show(int coins, int gems)
         {

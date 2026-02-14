@@ -31,11 +31,14 @@ namespace ChestSystem.Services
             events.OnUndoCommand.AddListener(OnUndo);
             
             // UI / Feedback Events
-            events.OnChestInteractionRequested.AddListener(OnPopupOpen);
-            events.OnRewardPopupRequested.AddListener(OnRewardPopupOpen);
-            events.OnInsufficientGemsRequested.AddListener(OnInsufficientGemsPopupOpen);
-            events.OnChestBusyRequested.AddListener(OnGenericPopupOpen);
-            events.OnSlotsFullRequested.AddListener(OnSlotsFullError);
+            events.OnChestInteractionGlobalEvent.AddListener(OnPopupOpen);
+            events.OnRewardPopupGlobalEvent.AddListener(OnRewardPopupOpen);
+            events.OnInsufficientGemsGlobalEvent.AddListener(OnInsufficientGemsPopupOpen);
+            events.OnChestBusyGlobalEvent.AddListener(OnGenericPopupOpen);
+            events.OnSlotsFullGlobalEvent.AddListener(OnSlotsFullError);
+            events.OnEnterHubCommand.AddListener(OnEnterHub);
+            events.OnChestAddedGlobalEvent.AddListener(OnChestAdded);
+
         }
 
         private void OnDestroy()
@@ -49,11 +52,13 @@ namespace ChestSystem.Services
                 events.OnAddSlotsCommand.RemoveListener(OnAddSlots);
                 events.OnUndoCommand.RemoveListener(OnUndo);
                 
-                events.OnChestInteractionRequested.RemoveListener(OnPopupOpen);
-                events.OnRewardPopupRequested.RemoveListener(OnRewardPopupOpen);
-                events.OnInsufficientGemsRequested.RemoveListener(OnInsufficientGemsPopupOpen);
-                events.OnChestBusyRequested.RemoveListener(OnGenericPopupOpen);
-                events.OnSlotsFullRequested.RemoveListener(OnSlotsFullError);
+                events.OnChestInteractionGlobalEvent.RemoveListener(OnPopupOpen);
+                events.OnRewardPopupGlobalEvent.RemoveListener(OnRewardPopupOpen);
+                events.OnInsufficientGemsGlobalEvent.RemoveListener(OnInsufficientGemsPopupOpen);
+                events.OnChestBusyGlobalEvent.RemoveListener(OnGenericPopupOpen);
+                events.OnSlotsFullGlobalEvent.RemoveListener(OnSlotsFullError);
+                events.OnEnterHubCommand.RemoveListener(OnEnterHub);
+                events.OnChestAddedGlobalEvent.RemoveListener(OnChestAdded);
             }
         }
 
@@ -70,6 +75,9 @@ namespace ChestSystem.Services
         private void OnGenericPopupOpen() => PlaySfx(SoundType.PopupOpen);
         private void OnInsufficientGemsPopupOpen(int amount) => PlaySfx(SoundType.Error);
         private void OnSlotsFullError() => PlaySfx(SoundType.Error);
+        private void OnEnterHub() => PlaySfx(SoundType.ButtonClick);
+        private void OnChestAdded() => PlaySfx(SoundType.AddChest);
+        
 
         // Audio Logic
         public void PlaySfx(SoundType type)
