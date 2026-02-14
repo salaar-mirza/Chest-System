@@ -1,0 +1,206 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+package "Main" {
+    class GameService <<Singleton>> {
+        + EventService : EventService
+        + UIService : UIService
+        + CurrencyService : CurrencyService
+        + SoundService : SoundService
+        + {static} Instance : GameService
+        + {static} HasInstance : bool
+    }
+}
+
+package "Services" {
+    class ChestService {
+        - chestSlots : List<ChestSlotView>
+        - _controllers : List<ChestSlotController>
+        + AddChest()
+    }
+
+    class CurrencyService {
+        + Coins : int
+        + Gems : int
+        + AddCoins(int)
+        + AddGems(int)
+        + DeductGems(int)
+        + HasEnoughGems(int) : bool
+    }
+
+    class SoundService {
+        - soundConfig : SoundConfig
+        - musicSource : AudioSource
+        - sfxSource : AudioSource
+        + PlaySfx(SoundType)
+        + PlayMusic(SoundType)
+    }
+}
+
+package "Events" {
+    class EventService {
+        ' UI Output Events
+        + OnChestInteractionRequested : GameEventController<ChestSlotController, int>
+        + OnSlotsFullRequested : GameEventController
+        + OnChestBusyRequested : GameEventController
+        + OnInsufficientGemsRequested : GameEventController<int>
+        + OnRewardPopupRequested : GameEventController<int, int>
+        
+        ' Logic Events
+        + OnChestTimerFinished : GameEventController<ChestSlotController>
+        + OnCurrencyUpdated : GameEventController
+        
+        ' UI Input Commands
+        + OnStartTimerCommand : GameEventController
+        + OnUnlockWithGemsCommand : GameEventController
+        + OnAddSlotsCommand : GameEventController
+        + OnRewardCollectedCommand : GameEventController
+        + OnUndoCommand : GameEventController
+    }
+
+    class "GameEventController<T>" as GEC_T {
+        + InvokeEvent(T)
+        + AddListener(Action<T>)
+        + RemoveListener(Action<T>)
+    }
+    
+    class "GameEventController" as GEC {
+        + InvokeEvent()
+        + AddListener(Action)
+        + RemoveListener(Action)
+    }
+}
+
+package "UI" {
+    class UIService {
+        - chestInteractionPopup : ChestInteractionPopup
+        - slotsFullPopup : ChestSlotsFullPopup
+        - chestBusyPopup : ChestBusyPopup
+        - insufficientGemsPopup : ChestInsufficientGemsPopup
+        - rewardPopup : ChestRewardPopup
+        - undoPopup : UndoPopup
+        + ToggleUndoPopup(bool)
+        + HideInteractionPopup()
+    }
+
+    class ChestSlotView {
+        - chestIconImage : Image
+        - chestNameText : TextMeshProUGUI
+        + Initialize(ChestSlotController)
+        + UpdateView(Sprite, string)
+        + UpdateTimerText(float)
+        + SetUnlockedState(Sprite)
+        + ShowEmptyState()
+    }
+
+    class CurrencyUIView {
+        - coinsText : TextMeshProUGUI
+        - gemsText : TextMeshProUGUI
+    }
+
+    class ChestInteractionPopup
+    class ChestRewardPopup
+    class ChestSlotsFullPopup
+    class ChestBusyPopup
+    class ChestInsufficientGemsPopup
+    class UndoPopup
+}
+
+package "Chests (MVC)" {
+    class ChestSlotController {
+        + ChestData : ChestScriptableObject
+        + CurrentState : ChestState
+        + UnlockTimeRemaining : float
+        + Tick(float)
+        + StartUnlocking()
+        + OnClicked()
+    }
+
+    class ChestScriptableObject <<ScriptableObject>> {
+        + ChestName : string
+        + ChestIcon : Sprite
+        + UnlockedIcon : Sprite
+        + UnlockDurationInMinutes : int
+        + MinCoins : int
+        + MaxCoins : int
+        + MinGems : int
+        + MaxGems : int
+    }
+
+    enum ChestState {
+        Locked
+        Unlocking
+        Unlocked
+        Collected
+    }
+}
+
+package "Patterns.Command" {
+    interface ICommand {
+        + Execute()
+        + Undo()
+    }
+
+    class InstantUnlockCommand {
+        - _slot : ChestSlotController
+        - _cost : int
+        - _previousTimeRemaining : float
+        + Execute()
+        + Undo()
+    }
+}
+
+package "Audio" {
+    class SoundConfig <<ScriptableObject>> {
+        + Sounds : List<SoundEntry>
+        + GetClip(SoundType, out float) : AudioClip
+    }
+
+    enum SoundType {
+        BackgroundMusic
+        ButtonClick
+        PopupOpen
+        PopupClose
+        ChestStartTimer
+        ChestInstantUnlock
+        RewardCollect
+        Error
+        Success
+    }
+}
+
+' Relationships
+GameService *-- EventService
+GameService --> UIService
+GameService --> CurrencyService
+GameService --> SoundService
+
+ChestService ..> GameService : Uses
+ChestService *-- ChestSlotController : Manages
+ChestService ..> InstantUnlockCommand : Creates
+
+UIService ..> GameService : Uses
+UIService --> ChestInteractionPopup
+UIService --> ChestRewardPopup
+UIService --> ChestSlotsFullPopup
+UIService --> ChestBusyPopup
+UIService --> ChestInsufficientGemsPopup
+UIService --> UndoPopup
+
+SoundService --> SoundConfig
+SoundService ..> SoundType
+
+ChestSlotController --> ChestSlotView : Updates
+ChestSlotController --> ChestScriptableObject : Data
+ChestSlotController --> ChestState
+
+InstantUnlockCommand ..|> ICommand
+InstantUnlockCommand --> ChestSlotController
+
+EventService *-- GEC
+EventService *-- GEC_T
+
+CurrencyUIView ..> GameService : Listens
+
+@enduml

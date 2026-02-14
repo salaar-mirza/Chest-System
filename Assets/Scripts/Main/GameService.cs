@@ -12,6 +12,7 @@ namespace ChestSystem.Main
         public EventService EventService { get; private set; }
         [field: SerializeField] public UIService UIService { get; private set; }
         [field: SerializeField] public CurrencyService CurrencyService { get; private set; }
+        [field: SerializeField] public SoundService SoundService { get; private set; }
 
         protected override void Awake()
         {

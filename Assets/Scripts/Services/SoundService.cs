@@ -1,0 +1,94 @@
+// Assets/Scripts/Services/SoundService.cs
+using UnityEngine;
+using ChestSystem.Audio;
+using ChestSystem.Main;
+using ChestSystem.Chest; // For Controller types in events
+
+namespace ChestSystem.Services
+{
+    public class SoundService : MonoBehaviour
+    {
+        [Header("Config")]
+        [SerializeField] private SoundConfig soundConfig;
+
+        [Header("Audio Sources")]
+        [SerializeField] private AudioSource musicSource;
+        [SerializeField] private AudioSource sfxSource;
+
+        private void Start()
+        {
+            // 1. Start Background Music
+            PlayMusic(SoundType.BackgroundMusic);
+
+            // 2. Subscribe to Global Events
+            var events = GameService.Instance.EventService;
+
+            // Logic / Input Events
+            events.OnStartTimerCommand.AddListener(OnStartTimer);
+            events.OnUnlockWithGemsCommand.AddListener(OnUnlockWithGems);
+            events.OnRewardCollectedCommand.AddListener(OnRewardCollected);
+            events.OnAddSlotsCommand.AddListener(OnAddSlots);
+            events.OnUndoCommand.AddListener(OnUndo);
+            
+            // UI / Feedback Events
+            events.OnChestInteractionRequested.AddListener(OnPopupOpen);
+            events.OnRewardPopupRequested.AddListener(OnRewardPopupOpen);
+            events.OnInsufficientGemsRequested.AddListener(OnError);
+            events.OnChestBusyRequested.AddListener(OnError);
+            events.OnSlotsFullRequested.AddListener(OnError);
+        }
+
+        private void OnDestroy()
+        {
+            if (GameService.HasInstance)
+            {
+                var events = GameService.Instance.EventService;
+                events.OnStartTimerCommand.RemoveListener(OnStartTimer);
+                events.OnUnlockWithGemsCommand.RemoveListener(OnUnlockWithGems);
+                events.OnRewardCollectedCommand.RemoveListener(OnRewardCollected);
+                events.OnAddSlotsCommand.RemoveListener(OnAddSlots);
+                events.OnUndoCommand.RemoveListener(OnUndo);
+                
+                events.OnChestInteractionRequested.RemoveListener(OnPopupOpen);
+                events.OnRewardPopupRequested.RemoveListener(OnRewardPopupOpen);
+                events.OnInsufficientGemsRequested.RemoveListener(OnError);
+                events.OnChestBusyRequested.RemoveListener(OnError);
+                events.OnSlotsFullRequested.RemoveListener(OnError);
+            }
+        }
+
+        // Event Handlers
+        private void OnStartTimer() => PlaySfx(SoundType.ChestStartTimer);
+        private void OnUnlockWithGems() => PlaySfx(SoundType.ChestInstantUnlock);
+        private void OnRewardCollected() => PlaySfx(SoundType.RewardCollect);
+        private void OnAddSlots() => PlaySfx(SoundType.Success);
+        private void OnUndo() => PlaySfx(SoundType.ButtonClick);
+        
+        private void OnPopupOpen(ChestSlotController slot, int cost) => PlaySfx(SoundType.PopupOpen);
+        private void OnRewardPopupOpen(int coins, int gems) => PlaySfx(SoundType.PopupOpen);
+        private void OnError(int amount) => PlaySfx(SoundType.Error); // Overload for Insufficient Gems
+        private void OnError() => PlaySfx(SoundType.Error); // Overload for generic error
+
+        // Audio Logic
+        public void PlaySfx(SoundType type)
+        {
+            AudioClip clip = soundConfig.GetClip(type, out float volume);
+            if (clip != null)
+            {
+                sfxSource.PlayOneShot(clip, volume);
+            }
+        }
+
+        public void PlayMusic(SoundType type)
+        {
+            AudioClip clip = soundConfig.GetClip(type, out float volume);
+            if (clip != null)
+            {
+                musicSource.clip = clip;
+                musicSource.volume = volume;
+                musicSource.loop = true;
+                musicSource.Play();
+            }
+        }
+    }
+}
